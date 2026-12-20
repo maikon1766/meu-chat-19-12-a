@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SK Um por Um</title>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('upu-tema')||'escuro'}catch(e){document.documentElement.dataset.tema='escuro'}</script>
+<style>
+:root{--bg:#0f1318;--p:#171c24;--p2:#1e2530;--fg:#e8ebf0;--m:#9aa3b3;--l:#2b3341;--a:#4c8dff;--ok:#3fb950;--av:#d29922;--ruim:#f0716a;color-scheme:dark}
+:root[data-tema="claro"]{--bg:#f2f4f7;--p:#fff;--p2:#f6f7f9;--fg:#1b1f27;--m:#5b6475;--l:#d6dbe3;--a:#1f6feb;--ok:#1a7f37;--av:#9a6700;--ruim:#c0362c;color-scheme:light}
+html,body{overscroll-behavior:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.topo{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--p);border-bottom:1px solid var(--l);position:sticky;top:0;z-index:5}
+.marca{font-size:17px}.ver{color:var(--m);font-size:12px}.cresce{flex:1}
+.abas{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--p);border-bottom:1px solid var(--l);position:sticky;top:49px;z-index:4;scrollbar-width:none}
+.abas button{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--l);background:var(--p2);color:var(--fg);font-size:14px;cursor:pointer;white-space:nowrap}
+.abas button.on{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 80px}
+.painel{display:none}.painel.on{display:block}
+.c{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:12px;margin:0 0 12px}
+h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:10px 0 6px}
+.m{color:var(--m);font-size:13px}
+.bt{padding:9px 13px;border-radius:9px;border:1px solid var(--l);background:var(--p2);color:var(--fg);font-size:14px;cursor:pointer}
+.bt.f{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+.bt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.bt.mini{padding:5px 9px;font-size:13px}
+.bt:disabled{opacity:.5}
+.lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,textarea{background:var(--bg);color:var(--fg);border:1px solid var(--l);border-radius:8px;padding:8px;font-size:14px;max-width:100%}
+textarea{width:100%;min-height:90px;font:13px/1.45 Consolas,monospace}
+pre.cod{background:var(--bg);border:1px solid var(--l);border-radius:8px;padding:8px;overflow:auto;max-height:50vh;font:12px/1.45 Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:6px 0}
+.zona{border:2px dashed var(--l);border-radius:10px;padding:16px;text-align:center;cursor:pointer}
+.lista{border:1px solid var(--l);border-radius:8px;max-height:55vh;overflow:auto}
+.it{display:flex;gap:8px;align-items:center;padding:7px 9px;border-bottom:1px solid var(--l);font-size:13px;cursor:pointer}
+.it:last-child{border-bottom:0}.it:hover{background:var(--p2)}.it.on{background:var(--p2);outline:2px solid var(--a);outline-offset:-2px}
+.it code{flex:1;word-break:break-all;font:12.5px Consolas,monospace}
+.tag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--l);color:var(--m);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.av{color:var(--av);border-color:var(--av)}.tag.ruim{color:var(--ruim);border-color:var(--ruim)}
+iframe.prev{width:100%;height:70vh;border:1px solid var(--l);border-radius:8px;background:#fff}
+#t-saida{height:50vh;overflow:auto;background:#0b0f14;color:#d6e2f0;border-radius:8px;padding:8px;font:12px/1.45 Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+#aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;background:#111827;color:#fff;border:1px solid var(--l);border-radius:10px;padding:10px 14px;font-size:14px;z-index:50;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#aviso.ruim{border-color:var(--ruim)}#aviso.ok{border-color:var(--ok)}
+.msg{border:1px solid var(--l);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px;line-height:1.6;word-break:break-word}
+.msg.eu{background:var(--p2);border-color:var(--a)}
+.msg.ia{background:var(--p)}
+.msg-hora{font-size:11px;color:var(--m);margin-top:6px;display:flex;gap:8px;align-items:center}
+.cod-box{background:var(--bg);border:1px solid var(--l);border-radius:8px;margin:8px 0;overflow:hidden}
+.cod-topo{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;background:var(--p2);border-bottom:1px solid var(--l)}
+.cod-lang{font-size:12px;color:var(--m);font-family:Consolas,monospace}
+.cod-copiar{background:var(--p);border:1px solid var(--l);color:var(--fg);padding:3px 8px;border-radius:6px;cursor:pointer;font-size:12px}
+.cod-copiar:hover{background:var(--a);color:#fff;border-color:var(--a)}
+.cod-box pre{padding:10px;margin:0;overflow:auto;max-height:60vh}
+.cod-box code{font:12px/1.45 Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.inline-cod{background:var(--p2);border-radius:4px;padding:1px 5px;font:12px Consolas,monospace}
+.mic-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--l);background:var(--p2);color:var(--fg);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.mic-btn.gravando{background:var(--ruim);border-color:var(--ruim);animation:pulsar .8s infinite alternate}
+@keyframes pulsar{from{transform:scale(1)}to{transform:scale(1.12)}}
+.cerebro-item{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--l)}
+.cerebro-item:last-child{border-bottom:0}
+.conv-item{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.conv-item:hover{background:var(--p2)}
+.conv-item.on{background:var(--p2);outline:2px solid var(--a);outline-offset:-2px}
+.conv-item>span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arq-chip{display:inline-flex;align-items:center;gap:4px;background:var(--p2);border:1px solid var(--a);border-radius:6px;padding:3px 8px;font-size:12px;margin:2px}
+.arq-chip button{background:none;border:none;color:var(--ruim);cursor:pointer;padding:0 2px;font-size:14px;line-height:1}
+#ia-log{max-height:55vh;overflow-y:auto;padding:4px 0}
+</style>
+</head>
+<body>
+<header class="topo">
+  <b class="marca">🔧 SK Um por Um</b><span class="ver" id="ver"></span>
+  <span class="cresce"></span>
+  <button class="bt mini" id="bt-tema">🌙</button>
+</header>
+<nav class="abas" id="abas">
+  <button data-aba="projeto" class="on">📁 Projeto</button>
+  <button data-aba="mapa">🧭 Mapa</button>
+  <button data-aba="converter">🔁 Converter</button>
+  <button data-aba="previa">👁 Prévia</button>
+  <button data-aba="terminal">⌨️ Terminal</button>
+  <button data-aba="ia">🤖 IA</button>
+</nav>
+<main>
+  <section class="painel on" id="p-projeto"></section>
+  <section class="painel" id="p-mapa"></section>
+  <section class="painel" id="p-converter"></section>
+  <section class="painel" id="p-previa"></section>
+  <section class="painel" id="p-terminal"></section>
+  <section class="painel" id="p-ia"></section>
+</main>
+<div id="aviso" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* 00-base */
+(function(G){'use strict';const U=G.U={};U.versao='19/12-G';
+U.PC=(()=>{try{return window.miniskPC&&miniskPC.portas&&miniskPC.portas.terminal?miniskPC:null}catch(e){return null}})();
+U.noPC=!!U.PC||(location.hostname==='127.0.0.1'&&location.port==='7730');
+try{const m=/skterm=([\w-]+)/i.exec(location.search);if(m)localStorage.setItem('sk_term_token',m[1].toUpperCase())}catch(e){}
+U.$=(s,r)=>(r||document).querySelector(s);
+U.$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+U.esc=(s)=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ouv={};
+U.on=(n,f)=>(ouv[n]=ouv[n]||[]).push(f);
+U.emit=(n,d)=>(ouv[n]||[]).forEach(f=>{try{f(d)}catch(e){console.error(e)}});
+let tAv=0;
+U.aviso=(t,tipo,ms)=>{const a=U.$('#aviso');a.textContent=t;a.className=tipo||'';a.style.display='block';clearTimeout(tAv);tAv=setTimeout(()=>a.style.display='none',ms||3500)};
+U.tam=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+let dbp=null;
+function abrirDB(){if(!dbp)dbp=new Promise((ok,no)=>{const r=indexedDB.open('sk-um-por-um',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return dbp}
+U.guardar=async(k,v)=>{const d=await abrirDB();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})};
+U.ler=async(k)=>{const d=await abrirDB();return new Promise((ok,no)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})};
+U.proj={nome:'',arquivos:{}};U.conv={};
+let tg=0;
+U.salvar=()=>{clearTimeout(tg);tg=setTimeout(()=>{U.guardar('proj',U.proj).catch(()=>{});U.guardar('conv',U.conv).catch(()=>{})},300)};
+U.carregar=async()=>{try{const p=await U.ler('proj');if(p&&p.arquivos)U.proj=p;const c=await U.ler('conv');if(c)U.conv=c}catch(e){}};
+U.copiar=async(t)=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}};
+U.baixar=(nome,dados,tipo)=>{const b=dados instanceof Blob?dados:new Blob([dados],{type:tipo||'text/plain;charset=utf-8'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)};
+U.compartilhar=async(nome,dados,tipo)=>{const f=new File([dados],nome,{type:tipo||'application/octet-stream'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nome});return}}catch(e){if(e&&e.name==='AbortError')return}U.baixar(nome,f)};
+U.ext=c=>((/\.([^./]+)$/.exec(c)||[])[1]||'').toLowerCase();
+U.ehCodigo=c=>/^(tsx|ts|jsx|js|mjs|cjs|vue|svelte|css|scss|html|htm|json|md|py)$/.test(U.ext(c));
+})(window);
+</script>
+<script>
+/* 10-projeto */
+(function(U){'use strict';
+const PULAR=/(^|\/)(node_modules|\.git|\.cache|\.next|dist|build|coverage|\.replit|replit\.nix|\.upm|\.local|\.config)(\/|$)|(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$/i;
+const BIN=/\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|eot|mp3|mp4|wav|pdf|zip|gz|wasm|map)$/i;
+let el;
+async function lerZip(f){if(!window.JSZip)throw new Error('para abrir .zip precisa de internet na primeira vez');const z=await JSZip.loadAsync(f),arq={};for(const n of Object.keys(z.files)){const e=z.files[n];if(e.dir||PULAR.test(n)||BIN.test(n))continue;arq[n]=await e.async('string')}const ks=Object.keys(arq),raiz=ks.length&&ks.every(k=>k.split('/')[0]===ks[0].split('/')[0]&&k.includes('/'))?ks[0].split('/')[0]+'/':'';if(!raiz)return arq;const o={};for(const k of ks)o[k.slice(raiz.length)]=arq[k];return o}
+async function importar(files,nome){const arq={};for(const f of files){if(/\.zip$/i.test(f.name)){Object.assign(arq,await lerZip(f));nome=nome||f.name.replace(/\.zip$/i,'');continue}const cam=(f.webkitRelativePath||f.name).replace(/^[^/]+\/(?=.)/,m=>f.webkitRelativePath?'':m);if(PULAR.test(cam)||BIN.test(cam))continue;arq[cam]=await f.text()}const n=Object.keys(arq).length;if(!n)return U.aviso('Não achei arquivo de código nisso.','ruim');U.proj={nome:nome||'Projeto',arquivos:arq};U.conv={};U.salvar();U.aviso('📁 '+n+' arquivo(s) importados.','ok',4500);U.emit('projeto');desenhar()}
+const GH='https://api.github.com';
+const ghTok=()=>{try{return localStorage.getItem('upu-gh')||''}catch(e){return''}};
+async function gh(c){const t=ghTok(),r=await fetch(GH+c,{headers:Object.assign({'Accept':'application/vnd.github+json'},t?{'Authorization':'Bearer '+t}:{})});if(!r.ok)throw new Error(r.status===401?'o GitHub não aceitou o token':r.status===404?'não achei (se for privado, ponha o token)':r.status===403?'o GitHub limitou: ponha o token':'GitHub respondeu '+r.status);return r.json()}
+const b64txt=b=>{const s=atob(String(b).replace(/\s+/g,'')),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new TextDecoder('utf-8',{fatal:false}).decode(u)};
+async function importarRepo(full,prog){full=full.trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/\/+$/,'');if(!/^[\w.-]+\/[\w.-]+$/.test(full))throw new Error('escreva assim: dono/repositorio');const info=await gh('/repos/'+full),br=info.default_branch;const tree=await gh('/repos/'+full+'/git/trees/'+encodeURIComponent(br)+'?recursive=1');const itens=tree.tree.filter(i=>i.type==='blob'&&!PULAR.test(i.path)&&!BIN.test(i.path)&&(i.size||0)<2e6).slice(0,1500);const arq={};let n=0,k=0;const pega=async i=>{let t=null;if(!info.private){try{const r=await fetch('https://raw.githubusercontent.com/'+full+'/'+encodeURIComponent(br)+'/'+i.path.split('/').map(encodeURIComponent).join('/'));if(r.ok)t=await r.text()}catch(e){}}if(t==null)t=b64txt((await gh('/repos/'+full+'/git/blobs/'+i.sha)).content);arq[i.path]=t;prog(++n,itens.length)};await Promise.all(Array.from({length:6},async()=>{while(k<itens.length)await pega(itens[k++])}));U.proj={nome:full.split('/')[1],arquivos:arq,origem:full};U.conv={};U.salvar();U.aviso('🐙 '+n+' arquivo(s) de '+full+(tree.truncated?' (veio uma parte)':'')+'.','ok',5000);U.emit('projeto');desenhar()}
+function ligarGH(){const $=s=>U.$(s,el),st=t=>{$('#gh-st').textContent=t};$('#gh-salvar').onclick=()=>{try{localStorage.setItem('upu-gh',$('#gh-tok').value.trim())}catch(e){}st('💾 Token guardado.')};const ir=async full=>{st('⏳ puxando '+full+'…');try{await importarRepo(full,(a,b)=>st('⏳ '+a+'/'+b+'…'))}catch(e){st('❌ '+e.message)}};$('#gh-ir').onclick=()=>{const v=$('#gh-repo').value;if(v.trim())ir(v)};$('#gh-listar').onclick=async()=>{if(!ghTok())return st('Ponha o token primeiro.');st('⏳ buscando…');try{const l=await gh('/user/repos?per_page=100&sort=updated');st(l.length+' repositório(s).');$('#gh-lista').innerHTML='<div class="lista">'+l.map(r=>'<div class="it" data-repo="'+U.esc(r.full_name)+'"><code>'+U.esc(r.full_name)+'</code>'+(r.private?'<span class="tag">🔒</span>':'')+'<span class="tag">'+new Date(r.pushed_at).toLocaleDateString('pt-BR')+'</span></div>').join('')+'</div>'}catch(e){st('❌ '+e.message)}};$('#gh-lista').onclick=e=>{const it=e.target.closest('[data-repo]');if(!it)return;if(Object.keys(U.proj.arquivos).length&&!confirm('Trocar o projeto atual por '+it.dataset.repo+'?'))return;ir(it.dataset.repo)}}
+function grupo(c){if(/(^|\/)(server|api|backend)\//i.test(c))return'🖥 servidor';if(/(^|\/)shared\//i.test(c))return'🔗 compartilhado';if(/\.(md|txt)$/i.test(c))return'📄 manual';if(/(^|\/)(client|src|pages|components|app)\//i.test(c)||/\.(tsx|jsx)$/i.test(c))return'📱 telas';return'⚙️ outros'}
+function desenhar(){const a=U.proj.arquivos,ks=Object.keys(a).sort();const tot=ks.reduce((s,k)=>s+a[k].length,0);const g={};ks.forEach(k=>(g[grupo(k)]=g[grupo(k)]||[]).push(k));el.innerHTML='<div class="c"><h2>📁 Projeto</h2><div class="zona" id="pj-zona">📂 <b>Importar projeto</b><br><span class="m">.zip da Replit, GitHub… ou pasta.</span></div><input type="file" id="pj-f" multiple hidden><input type="file" id="pj-pasta" webkitdirectory hidden><details style="margin-top:10px"><summary><b>🐙 GitHub</b></summary><div class="lin" style="margin-top:6px"><input id="gh-tok" type="password" placeholder="token GitHub (opcional, para privados)" autocomplete="off" style="flex:1;min-width:180px" value="'+U.esc(ghTok())+'"><button class="bt" id="gh-salvar">💾</button></div><div class="lin" style="margin-top:6px"><input id="gh-repo" placeholder="dono/repositorio ou link" style="flex:1;min-width:180px"><button class="bt f" id="gh-ir">📥 Puxar</button><button class="bt" id="gh-listar">📋 Meus repos</button></div><div id="gh-st" class="m" style="margin-top:4px"></div><div id="gh-lista"></div></details><div class="lin" style="margin-top:8px"><button class="bt" id="pj-bpasta">📂 Pasta</button><button class="bt" id="pj-novo">✏️ Novo arquivo</button>'+(ks.length?'<button class="bt" id="pj-limpar">🗑 Tirar projeto</button>':'')+'</div></div>'+(ks.length?'<div class="c"><h2>'+U.esc(U.proj.nome)+'</h2><div class="m">'+ks.length+' arquivos · '+U.tam(tot)+'</div>'+Object.keys(g).sort().map(n=>'<h3>'+n+'</h3><div class="lista">'+g[n].map(k=>'<div class="it" data-ver="'+U.esc(k)+'"><code>'+U.esc(k)+'</code><span class="tag">'+U.tam(a[k].length)+'</span>'+(U.conv[k]?'<span class="tag ok">✅</span>':'')+'</div>').join('')+'</div>').join('')+'<div id="pj-ver"></div></div>':'');
+ligarGH();
+U.$('#pj-zona',el).onclick=()=>U.$('#pj-f',el).click();
+U.$('#pj-f',el).onchange=e=>{importar([...e.target.files]).catch(x=>U.aviso(x.message,'ruim'));e.target.value=''};
+U.$('#pj-bpasta',el).onclick=()=>U.$('#pj-pasta',el).click();
+U.$('#pj-pasta',el).onchange=e=>{const fs=[...e.target.files];importar(fs,fs[0]&&fs[0].webkitRelativePath.split('/')[0]).catch(x=>U.aviso(x.message,'ruim'));e.target.value=''};
+U.$('#pj-novo',el).onclick=()=>{const c=prompt('Caminho (ex.: js/app.js):');if(!c)return;U.proj.arquivos[c.trim()]='';U.proj.nome=U.proj.nome||'Projeto';U.salvar();U.emit('projeto');desenhar()};
+const lp=U.$('#pj-limpar',el);if(lp)lp.onclick=()=>{if(!confirm('Tirar o projeto?'))return;U.proj={nome:'',arquivos:{}};U.conv={};U.salvar();U.emit('projeto');desenhar()};
+el.onclick=e=>{const it=e.target.closest('[data-ver]');if(!it)return;const k=it.dataset.ver;U.$$('.it.on',el).forEach(x=>x.classList.remove('on'));it.classList.add('on');U.$('#pj-ver',el).innerHTML='<h3>'+U.esc(k)+'</h3><div class="lin"><button class="bt mini" id="pj-conv">🔁 Converter</button><button class="bt mini" id="pj-cop">📋 Copiar</button><button class="bt mini" id="pj-ia">🤖 IA</button></div><pre class="cod">'+U.esc(U.proj.arquivos[k].slice(0,200000))+'</pre>';U.$('#pj-conv',el).onclick=()=>{U.emit('escolher',k);U.abrirAba('converter')};U.$('#pj-cop',el).onclick=async()=>U.aviso((await U.copiar(U.proj.arquivos[k]))?'📋 Copiado.':'Não deixou copiar.');U.$('#pj-ia',el).onclick=()=>{U.emit('ia-arquivo',k);U.abrirAba('ia')}}}
+U.projeto={montar(e){el=e;desenhar()},desenhar,importar};
+})(window.U);
+</script>
+<script>
+/* 20-mapa */
+(function(U){'use strict';
+let el,ultimo=null;
+const EXTS=['','.tsx','.ts','.jsx','.js','.mjs','.css','/index.tsx','/index.ts','/index.jsx','/index.js'];
+const dir=c=>c.includes('/')?c.slice(0,c.lastIndexOf('/')):'';
+function juntarCaminho(base,rel){const p=(base?base.split('/'):[]).concat(rel.split('/')),o=[];for(const x of p){if(!x||x==='.')continue;if(x==='..')o.pop();else o.push(x)}return o.join('/')}
+function achar(cand,arq){for(const e of EXTS)if(arq[cand+e]!=null)return cand+e;return null}
+function resolver(de,alvo,arq,aliases){if(/^(https?:|data:|\/\/)/.test(alvo))return{fora:alvo};if(alvo.startsWith('.'))return{local:achar(juntarCaminho(dir(de),alvo),arq)};if(alvo.startsWith('/'))return{local:achar(alvo.slice(1),arq)||achar('client/public'+alvo,arq)||achar('public'+alvo,arq)};for(const[pre,pasta]of aliases)if(alvo===pre||alvo.startsWith(pre+'/'))return{local:achar(juntarCaminho(pasta,alvo.slice(pre.length+1)),arq)};return{pacote:alvo.startsWith('@')?alvo.split('/').slice(0,2).join('/'):alvo.split('/')[0]}}
+function aliasesDe(arq){const l=[];const base=arq['client/src/main.tsx']!=null||Object.keys(arq).some(k=>k.startsWith('client/src/'))?'client/src':'src';l.push(['@',base],['~',base]);if(Object.keys(arq).some(k=>k.startsWith('shared/')))l.push(['@shared','shared']);if(Object.keys(arq).some(k=>k.startsWith('attached_assets/')))l.push(['@assets','attached_assets']);try{const t=JSON.parse((arq['tsconfig.json']||'{}').replace(/\/\/.*$/gm,'').replace(/,\s*([}\]])/g,'$1'));const ps=(t.compilerOptions||{}).paths||{};for(const k of Object.keys(ps)){const pre=k.replace(/\/\*$/,''),alvo=String(ps[k][0]||'').replace(/\/\*$/,'').replace(/^\.\//,'');if(pre&&alvo)l.unshift([pre,alvo])}}catch(e){}return l.sort((a,b)=>b[0].length-a[0].length)}
+const RX=[/\bimport\s+(?:[^'"`;]*?\sfrom\s*)?['"]([^'"]+)['"]/g,/\bexport\s+[^'"`;]*?\sfrom\s*['"]([^'"]+)['"]/g,/\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)/g,/\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g,/@import\s+(?:url\()?['"]?([^'")\s;]+)/g,/<script[^>]+src=["']([^"']+)["']/g,/<link[^>]+href=["']([^"']+\.css)["']/g];
+const ROTA=/[`'"](\/api\/[A-Za-z0-9_\-/.${}:]*)/g;
+function calcular(){const arq=U.proj.arquivos,ks=Object.keys(arq).filter(k=>/\.(tsx?|jsx?|mjs|cjs|vue|svelte|css|scss|html?)$/i.test(k)),aliases=aliasesDe(arq);const deps={},pacotes={},rotas={},usadoPor={},todos={};for(const k of ks){const t=arq[k]||'',d=new Set(),p=new Set();for(const r of RX)for(const m of t.matchAll(r)){const x=resolver(k,m[1],arq,aliases);if(x.local&&x.local!==k)d.add(x.local);else if(x.pacote){p.add(x.pacote);todos[x.pacote]=(todos[x.pacote]||0)+1}}deps[k]=[...d];pacotes[k]=[...p];rotas[k]=[...new Set([...t.matchAll(ROTA)].map(m=>m[1].replace(/\$\{[^}]*\}/g,':id').replace(/\/+$/,'')))];d.forEach(x=>(usadoPor[x]=usadoPor[x]||[]).push(k))}const ordem=[],feito=new Set(),resto=new Set(ks);while(resto.size){const prontos=[...resto].filter(k=>(deps[k]||[]).every(x=>feito.has(x)||!resto.has(x))).sort();const pega=prontos.length?prontos:[[...resto].sort((a,b)=>(deps[a]||[]).filter(x=>resto.has(x)).length-(deps[b]||[]).filter(x=>resto.has(x)).length)[0]];for(const k of pega){ordem.push(k);feito.add(k);resto.delete(k)}}const ordemTudo=ordem.slice();ordem.splice(0,ordem.length,...ordemTudo.filter(k=>!/\.(html?|css|scss)$/i.test(k)));const entrada=ks.filter(k=>/(^|\/)(main|index)\.(tsx|jsx|ts|js)$/.test(k)&&!(usadoPor[k]||[]).length);ultimo={ordem,deps,pacotes,rotas,usadoPor,todos,entrada,aliases};return ultimo}
+function md(m){let t='# Mapa: '+(U.proj.nome||'')+'\n\n';m.ordem.forEach((k,i)=>{t+=(i+1)+'. `'+k+'`'+(m.deps[k].length?' — usa: '+m.deps[k].map(x=>'`'+x+'`').join(', '):'')+(m.rotas[k].length?' — rotas: '+m.rotas[k].join(', '):'')+(U.conv[k]?' ✅':'')+'\n'});t+='\nPacotes: '+Object.keys(m.todos).sort().join(', ')+'\n';return t}
+function desenhar(){const n=Object.keys(U.proj.arquivos).length;if(!n){el.innerHTML='<div class="c"><h2>🧭 Mapa</h2><p class="m">Importe um projeto em 📁 Projeto.</p></div>';return}const m=calcular(),feitos=m.ordem.filter(k=>U.conv[k]).length;const r=new Set();Object.values(m.rotas).forEach(l=>l.forEach(x=>r.add(x)));el.innerHTML='<div class="c"><h2>🧭 Mapa</h2><div class="m">'+m.ordem.length+' arquivos · '+feitos+'/'+m.ordem.length+' convertidos</div><div class="lin" style="margin-top:8px"><button class="bt f" id="mp-prox">▶ Próximo</button><button class="bt" id="mp-copiar">📋 Copiar</button><button class="bt" id="mp-share">📤 Mandar</button></div></div><div class="c"><div class="lista">'+m.ordem.map((k,i)=>'<div class="it" data-k="'+U.esc(k)+'"><span class="tag">'+(i+1)+'</span><code>'+U.esc(k)+'</code>'+(m.deps[k].length?'<span class="tag">usa '+m.deps[k].length+'</span>':'<span class="tag ok">sozinho</span>')+((m.usadoPor[k]||[]).length?'<span class="tag">usado '+m.usadoPor[k].length+'</span>':'')+(U.conv[k]?'<span class="tag ok">✅</span>':'')+'</div>').join('')+'</div><div class="m" style="margin-top:8px">Pacotes: '+(Object.keys(m.todos).sort().join(', ')||'nenhum')+'</div></div>';
+U.$('#mp-prox',el).onclick=()=>{const k=m.ordem.find(x=>!U.conv[x]);if(!k)return U.aviso('🎉 Todos convertidos!','ok');U.emit('escolher',k);U.abrirAba('converter')};
+U.$('#mp-copiar',el).onclick=async()=>U.aviso((await U.copiar(md(m)))?'📋 Copiado.':'Não deixou copiar.');
+U.$('#mp-share',el).onclick=()=>U.compartilhar('mapa.md',md(m),'text/markdown');
+el.onclick=e=>{const it=e.target.closest('[data-k]');if(!it)return;U.emit('escolher',it.dataset.k);U.abrirAba('converter')}}
+U.mapa={montar(e){el=e;desenhar();U.on('projeto',desenhar);U.on('convertido',desenhar)},desenhar,calcular,md,get ultimo(){return ultimo||calcular()}};
+})(window.U);
+</script>
+<script>
+/* 30-fatiar */
+(function(U){'use strict';
+function fatiar(texto,max){max=max||12000;if(texto.length<=max)return[texto];const linhas=texto.split('\n'),partes=[];let atual=[],tam=0;for(const l of linhas){const bom=/^(export\s|function\s|const\s+\w+\s*=\s*(\(|async|function)|class\s|\/\/\s*[-=]{3,})/.test(l);if(tam+l.length+1>max&&atual.length&&(bom||tam>max*1.25)){partes.push(atual.join('\n'));atual=[];tam=0}atual.push(l);tam+=l.length+1}if(atual.length)partes.push(atual.join('\n'));return partes}
+U.fatiar=fatiar;
+})(window.U);
+</script>
+<script>
+/* 40-ia */
+(function(U){'use strict';
+const PROV={
+  groq:{nome:'Groq',base:'https://api.groq.com/openai/v1',modelo:'llama-3.3-70b-versatile',tipo:'openai'},
+  gemini:{nome:'Google Gemini',base:'https://generativelanguage.googleapis.com/v1beta',modelo:'gemini-2.5-flash',tipo:'gemini'},
+  openrouter:{nome:'OpenRouter',base:'https://openrouter.ai/api/v1',modelo:'deepseek/deepseek-chat',tipo:'openai'},
+  deepseek:{nome:'DeepSeek',base:'https://api.deepseek.com/v1',modelo:'deepseek-chat',tipo:'openai'},
+  anthropic:{nome:'Claude',base:'https://api.anthropic.com/v1',modelo:'claude-haiku-5-5',tipo:'anthropic'},
+  openai:{nome:'OpenAI',base:'https://api.openai.com/v1',modelo:'gpt-4o-mini',tipo:'openai'},
+  monica:{nome:'Monica',base:'https://openapi.monica.im/v1',modelo:'gpt-4o',tipo:'openai'},
+  ollama:{nome:'Ollama/Termux (local, sem chave)',base:'http://127.0.0.1:11434/v1',modelo:'llama3.2',tipo:'openai',semChave:true}
+};
+function detectarProv(chave){
+  chave=(chave||'').trim();
+  if(!chave)return null;
+  if(chave.startsWith('gsk_'))return'groq';
+  if(chave.startsWith('sk-ant-'))return'anthropic';
+  if(chave.startsWith('sk-or-'))return'openrouter';
+  if(chave.startsWith('sk-proj-')||(/^sk-[A-Za-z0-9]{40,}$/.test(chave)))return'openai';
+  if(/^[A-Za-z0-9_-]{39}$/.test(chave))return'deepseek';
+  if(chave.startsWith('mk-'))return'monica';
+  if(chave.length>30)return'gemini';
+  return null;
+}
+const REGRAS_PADRAO='Você é um programador cuidadoso que converte projetos da Replit (React+TypeScript+Express) em app que roda SEM servidor, no navegador.\nRegras:\n- Converta SÓ o arquivo enviado. Devolva INTEIRO num único bloco ```, sem cortar.\n- Mantenha o MESMO visual.\n- Tire o TypeScript. Imports "@/" viram caminho relativo.\n- Chamadas ao servidor viram api(rota,opções) de "src/api-local.js". Liste: ROTAS: GET /api/x.\n- Nada de Replit. Se faltar algo: FALTA: o que falta.\n- Responda em português do Brasil.';
+const REGRAS_LIVRE='Você é um assistente prestativo e honesto. Responda em português do Brasil de forma clara e direta.';
+const K='upu-ia';
+const cfg=()=>{try{return Object.assign({prov:'groq',chaves:{},modelos:{},regras:REGRAS_PADRAO,velVoz:1,vozIdx:0,visProj:'nada',arqsVisiveis:[]},JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){return{prov:'groq',chaves:{},modelos:{},regras:REGRAS_PADRAO,velVoz:1,vozIdx:0,visProj:'nada',arqsVisiveis:[]}}};
+const salvarCfg=c=>{try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}};
+let gasto=0;
+const chamar=(url,init)=>(U.noPC&&/^https:/.test(url)&&!/generativelanguage/.test(url))?fetch('/proxy/ia',Object.assign({},init,{headers:Object.assign({},init.headers||{},{'x-destino':url})})):fetch(url,init);
+async function perguntar(msgs,opt){
+  opt=opt||{};
+  const c=cfg(),P=PROV[c.prov]||PROV.groq;
+  const chave=(c.chaves[c.prov]||'').trim();
+  const modelo=(c.modelos[c.prov]||P.modelo).trim();
+  if(!chave&&!P.semChave)throw new Error('Ponha a chave da '+P.nome+' nas configurações.');
+  const sys=opt.regras!==undefined?opt.regras:(modoLivre?(c.regrasLivre||REGRAS_LIVRE):(c.regras||REGRAS_PADRAO));
+  const mem=cerebrosAtivos();
+  const sysFinal=sys+(mem?'\n\nMEMÓRIA DO USUÁRIO:\n'+mem:'');
+  gasto+=(sysFinal+msgs.map(m=>m.content).join('')).length;
+  let r,j;
+  if(P.tipo==='gemini'){r=await fetch(P.base+'/models/'+encodeURIComponent(modelo)+':generateContent?key='+encodeURIComponent(chave),{method:'POST',headers:{'Content-Type':'application/json'},signal:opt.signal,body:JSON.stringify({systemInstruction:sysFinal?{parts:[{text:sysFinal}]}:undefined,contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{maxOutputTokens:16000}})});j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'Gemini '+r.status);return((j.candidates||[])[0]||{}).content?j.candidates[0].content.parts.map(p=>p.text||'').join(''):''}
+  if(P.tipo==='anthropic'){r=await chamar(P.base+'/messages',{method:'POST',signal:opt.signal,headers:{'Content-Type':'application/json','x-api-key':chave,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:modelo,max_tokens:16000,system:sysFinal||undefined,messages:msgs})});j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'Claude '+r.status);return(j.content||[]).map(x=>x.text||'').join('')}
+  r=await chamar(P.base+'/chat/completions',{method:'POST',signal:opt.signal,headers:Object.assign({'Content-Type':'application/json'},chave?{Authorization:'Bearer '+chave}:{}),body:JSON.stringify({model:modelo,messages:(sysFinal?[{role:'system',content:sysFinal}]:[]).concat(msgs)})}).catch(e=>{throw new Error('Sem conexão: '+e.message)});
+  j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error((j.error&&(j.error.message||j.error))||P.nome+' '+r.status);
+  return((j.choices||[])[0]||{}).message?j.choices[0].message.content||'':'';
+}
+async function listarModelos(){
+  const c=cfg(),P=PROV[c.prov],chave=(c.chaves[c.prov]||'').trim();
+  if(P.tipo==='gemini'){const r=await fetch(P.base+'/models?key='+encodeURIComponent(chave));const j=await r.json();return(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''))}
+  if(P.tipo==='anthropic'){const r=await fetch(P.base+'/models',{headers:{'x-api-key':chave,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});const j=await r.json();return(j.data||[]).map(m=>m.id)}
+  const r=await fetch(P.base+'/models',{headers:chave?{Authorization:'Bearer '+chave}:{}});const j=await r.json();return(j.data||j.models||[]).map(m=>m.id||m.name).filter(Boolean).sort();
+}
+const CONV_KEY='upu-conversas';const CEREBRO_KEY='upu-cerebro';
+let conversas={},convAtual='',arquivosAnexos=[],modoLivre=false,cerebro=[];
+async function carregarTudo(){try{const c=await U.ler(CONV_KEY);if(c&&typeof c==='object')conversas=c}catch(e){}try{const b=await U.ler(CEREBRO_KEY);if(Array.isArray(b))cerebro=b}catch(e){}}
+async function salvarConversas(){try{await U.guardar(CONV_KEY,conversas)}catch(e){}}
+async function salvarCerebro(){try{await U.guardar(CEREBRO_KEY,cerebro)}catch(e){}}
+function novaConversa(){const id='c'+Date.now();conversas[id]={id,titulo:'Nova conversa',msgs:[],quando:Date.now(),livre:modoLivre};convAtual=id;arquivosAnexos=[];salvarConversas();return id}
+function convAberta(){return conversas[convAtual]||(convAtual=novaConversa(),conversas[convAtual])}
+function tituloAuto(msgs){const p=(msgs.find(m=>m.role==='user')||{}).content||'';return p.replace(/📎[\s\S]*$/,'').trim().slice(0,45)||'Conversa'}
+function cerebrosAtivos(){return cerebro.filter(x=>x.ativo).map(x=>x.texto).filter(Boolean).join('\n')}
+function contextoProj(){
+  const c=cfg(),arqs=U.proj.arquivos;
+  if(!Object.keys(arqs).length||c.visProj==='nada')return'';
+  let txt='\n\n--- PROJETO: '+(U.proj.nome||'')+'---\n';
+  const dec=new TextDecoder('utf-8',{fatal:false});
+  if(c.visProj==='tudo'){
+    Object.keys(arqs).filter(k=>U.ehCodigo(k)).slice(0,25).forEach(k=>{const v=typeof arqs[k]==='string'?arqs[k]:dec.decode(arqs[k]);txt+='📄 '+k+':\n```\n'+v.slice(0,3000)+'\n```\n\n'});
+  }else if(c.visProj==='escolher'){
+    (c.arqsVisiveis||[]).forEach(k=>{if(arqs[k]==null)return;const v=typeof arqs[k]==='string'?arqs[k]:dec.decode(arqs[k]);txt+='📄 '+k+':\n```\n'+v.slice(0,5000)+'\n```\n\n'});
+  }
+  return txt;
+}
+let reconhecendo=false,rec=null;
+function iniciarVoz(cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return U.aviso('Navegador sem reconhecimento de voz.','ruim');if(reconhecendo){rec&&rec.stop();return}rec=new SR();rec.lang='pt-BR';rec.continuous=false;rec.interimResults=false;rec.onresult=e=>cb(e.results[0][0].transcript);rec.onerror=e=>U.aviso('Voz: '+e.error,'ruim');rec.onend=()=>{reconhecendo=false;const b=U.$('#ia-mic',el);if(b)b.classList.remove('gravando')};rec.start();reconhecendo=true;const b=U.$('#ia-mic',el);if(b)b.classList.add('gravando')}
+function falar(txt){const c=cfg();if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/```[\s\S]*?```/g,'[código]').replace(/[#*`_]/g,'').slice(0,600));u.lang='pt-BR';u.rate=parseFloat(c.velVoz)||1;const vozes=window.speechSynthesis.getVoices();if(vozes.length)u.voice=vozes[parseInt(c.vozIdx)||0]||vozes[0];window.speechSynthesis.speak(u)}
+function fmt(txt){
+  txt=String(txt);
+  txt=txt.replace(/```(\w*)\n?([\s\S]*?)```/g,(_,lang,code)=>{
+    const l=lang||'código';
+    const raw=code.trim();
+    return'<div class="cod-box"><div class="cod-topo"><span class="cod-lang">'+U.esc(l)+'</span><button class="cod-copiar" data-codigo="'+U.esc(raw)+'">📋 Copiar</button></div><pre><code>'+U.esc(raw)+'</code></pre></div>';
+  });
+  txt=txt.replace(/`([^`\n]+)`/g,(_,c)=>'<code class="inline-cod">'+U.esc(c)+'</code>');
+  txt=txt.replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
+  txt=txt.replace(/\n/g,'<br>');
+  return txt;
+}
+function exportarBackup(){const d={versao:'19/12-G',quando:new Date().toISOString(),conversas,cerebro};U.compartilhar('sk-backup-'+Date.now()+'.json',new Blob([JSON.stringify(d,null,2)],{type:'application/json;charset=utf-8'}),'application/json')}
+function importarBackup(txt){try{const d=JSON.parse(txt);if(!d.conversas)throw new Error('arquivo inválido');if(!confirm('Importar? Conversas atuais serão mantidas.'))return;Object.assign(conversas,d.conversas);if(Array.isArray(d.cerebro))cerebro=[...cerebro,...d.cerebro.filter(n=>!cerebro.find(x=>x.id===n.id))];salvarConversas();salvarCerebro();U.aviso('✅ '+Object.keys(d.conversas).length+' conversa(s) importadas.','ok',5000);desenhar()}catch(e){U.aviso('❌ '+e.message,'ruim')}}
+function baixarConv(id,formato){
+  const cv=conversas[id];if(!cv)return;
+  const nome=(cv.titulo.replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').slice(0,30)||'conversa')+'-'+id;
+  if(formato==='md'){U.baixar(nome+'.md',['# '+cv.titulo,''].concat(cv.msgs.map(m=>(m.role==='user'?'**Você**':'**IA**')+':\n'+m.content)).join('\n\n'),'text/markdown;charset=utf-8')}
+  else{const corpo=cv.msgs.map(m=>'<div class="'+(m.role==='user'?'eu':'ia')+'"><b>'+(m.role==='user'?'Você':'IA')+':</b><div>'+fmt(m.content)+'</div></div>').join('');U.baixar(nome+'.html',new Blob(['<!doctype html><html><head><meta charset="utf-8"><title>'+U.esc(cv.titulo)+'</title><style>body{font:15px system-ui;max-width:800px;margin:0 auto;padding:20px;background:#0f1318;color:#e8ebf0}.eu{background:#1e2530;border-radius:10px;padding:10px;margin:8px 0}.ia{background:#171c24;border-radius:10px;padding:10px;margin:8px 0}.cod-box{background:#0b0f14;border:1px solid #2b3341;border-radius:8px;margin:8px 0}.cod-topo{display:flex;justify-content:space-between;padding:4px 8px;border-bottom:1px solid #2b3341}.cod-lang{font-size:12px;color:#9aa3b3}.cod-copiar{background:#1e2530;border:1px solid #2b3341;color:#e8ebf0;padding:3px 8px;border-radius:6px;cursor:pointer;font-size:12px}pre{padding:10px;overflow:auto;margin:0}code{font:12px Consolas,monospace}.inline-cod{background:#1e2530;padding:1px 5px;border-radius:4px;font:12px Consolas,monospace}</style></head><body><h1>'+U.esc(cv.titulo)+'</h1>'+corpo+'<script>document.querySelectorAll(".cod-copiar").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.codigo).then(()=>{b.textContent="✅";setTimeout(()=>b.textContent="📋 Copiar",2000)})});<\/script></body></html>'],{type:'text/html;charset=utf-8'}),'text/html')}
+}
+let el,abaCfg=false;
+function desenhar(){
+  const c=cfg(),P=PROV[c.prov]||PROV.groq;
+  const ids=Object.keys(conversas).sort((a,b)=>conversas[b].quando-conversas[a].quando);
+  el.innerHTML=
+  '<div class="c"><div class="lin"><h2 style="margin:0">🤖 IA</h2><span class="cresce"></span>'+
+  '<button class="bt mini'+(modoLivre?' ok':'')+'" id="ia-livre">💬 '+(modoLivre?'Livre ✓':'Livre')+'</button>'+
+  '<button class="bt mini" id="ia-cfg-btn">⚙️'+(abaCfg?' ▲':' ▼')+'</button></div>'+
+  (abaCfg?
+  '<div style="margin-top:12px">'+
+  '<h3 style="margin-top:0">🔑 Chave</h3>'+
+  '<div class="lin"><input id="ia-chave-input" type="password" placeholder="Cole a chave — detecta a IA sozinho" autocomplete="off" style="flex:1;min-width:180px" value="'+U.esc(c.chaves[c.prov]||'')+'"><button class="bt f" id="ia-detectar">🔍 Detectar</button></div>'+
+  '<div id="ia-det-st" class="m" style="margin-top:4px"></div>'+
+  '<div class="lin" style="margin-top:8px"><label>IA: <select id="ia-prov">'+Object.keys(PROV).map(k=>'<option value="'+k+'"'+(k===c.prov?' selected':'')+'>'+PROV[k].nome+'</option>').join('')+'</select></label>'+
+  (P.semChave?'<span class="m">sem chave — porta 11434</span>':'')+
+  '</div>'+
+  '<div class="lin" style="margin-top:8px"><input id="ia-modelo" list="ia-lista" placeholder="modelo (vazio=padrão: '+U.esc(P.modelo)+')" value="'+U.esc(c.modelos[c.prov]||'')+'" style="flex:1;min-width:150px"><datalist id="ia-lista"></datalist><button class="bt" id="ia-modelos">🔄</button></div>'+
+  '<p class="m">~'+Math.round(gasto/4).toLocaleString('pt-BR')+' tokens nesta sessão.</p>'+
+  '<h3>🔊 Voz</h3>'+
+  '<div class="lin"><label class="m">Vel <input type="range" id="ia-vel" min="0.5" max="2" step="0.1" value="'+U.esc(c.velVoz||1)+'" style="width:80px"></label><span id="ia-vel-val" class="m">'+(c.velVoz||1)+'x</span>'+
+  '<label class="m">Voz <select id="ia-voz-sel" style="max-width:150px"><option>Padrão</option></select></label></div>'+
+  '<h3>👁 Projeto para a IA</h3>'+
+  '<div class="lin">'+
+  '<label><input type="radio" name="vis" value="nada"'+(c.visProj==='nada'?' checked':'')+'>🚫 Nada</label>'+
+  '<label><input type="radio" name="vis" value="tudo"'+(c.visProj==='tudo'?' checked':'')+'>📂 Tudo</label>'+
+  '<label><input type="radio" name="vis" value="escolher"'+(c.visProj==='escolher'?' checked':'')+'>🔍 Escolher</label>'+
+  '</div>'+
+  (c.visProj==='escolher'&&Object.keys(U.proj.arquivos).length?
+  '<div class="lista" style="max-height:160px;margin-top:6px">'+Object.keys(U.proj.arquivos).filter(k=>U.ehCodigo(k)).map(k=>'<div class="it"><label style="flex:1;cursor:pointer;display:flex;gap:6px"><input type="checkbox" data-arqvis="'+U.esc(k)+'"'+((c.arqsVisiveis||[]).includes(k)?' checked':'')+'>'+U.esc(k)+'</label></div>').join('')+'</div>':
+  '<div class="m">'+(c.visProj==='tudo'?'Todos os arquivos vão junto.':!Object.keys(U.proj.arquivos).length?'Nenhum projeto importado.':'Nenhum arquivo vai junto.')+'</div>')+
+  '<details style="margin-top:10px"><summary><b>📜 Regras de código</b></summary><textarea id="ia-regras" style="min-height:100px;margin-top:6px">'+U.esc(c.regras)+'</textarea><div class="lin"><button class="bt" id="ia-regras-ok">💾</button><button class="bt" id="ia-regras-volta">↩ Padrão</button></div></details>'+
+  '<h3>💾 Backup</h3><div class="lin"><button class="bt mini" id="ia-exp">📤 Exportar</button><label class="bt mini" style="cursor:pointer">📥 Importar<input type="file" id="ia-imp-f" accept=".json" hidden></label></div>'+
+  '</div>':'')+
+  '</div>'+
+  '<div class="c"><div class="lin"><h2 style="margin:0">🧠 Mini Cérebro</h2><span class="cresce"></span><button class="bt mini" id="cb-add">+</button></div>'+
+  '<div class="m">Marcado = a IA lembra em toda conversa.</div>'+
+  '<div id="cb-lista" style="margin-top:6px">'+
+  (cerebro.length?cerebro.map((x,i)=>'<div class="cerebro-item"><input type="checkbox" data-cbi="'+i+'"'+(x.ativo?' checked':'')+' style="margin-top:6px;flex-shrink:0"><textarea data-cbt="'+i+'" style="flex:1;min-height:38px">'+U.esc(x.texto)+'</textarea><button class="bt mini" data-cbd="'+i+'" style="color:var(--ruim);flex-shrink:0">🗑</button></div>').join(''):'<div class="m">Nenhuma memória.</div>')+
+  '</div></div>'+
+  '<div class="c"><div class="lin"><h2 style="margin:0">💬 Conversas</h2><span class="cresce"></span><button class="bt f mini" id="ia-nova">✏️ Nova</button></div>'+
+  (ids.length?'<div style="margin-top:8px">'+ids.slice(0,15).map(id=>{const cv=conversas[id];return'<div class="conv-item'+(id===convAtual?' on':'')+'" data-cid="'+id+'"><span>'+(cv.livre?'💬 ':'')+U.esc(cv.titulo)+'</span><span class="tag">'+cv.msgs.filter(m=>m.role==='user').length+'</span><button class="bt mini" data-dl-md="'+id+'" style="padding:3px 6px">📄</button><button class="bt mini" data-dl-html="'+id+'" style="padding:3px 6px">🌐</button><button class="bt mini" data-del="'+id+'" style="color:var(--ruim);padding:3px 6px">🗑</button></div>'}).join('')+'</div>':'<div class="m" style="margin-top:6px">Nenhuma conversa.</div>')+
+  '</div>'+
+  '<div class="c"><div class="lin" style="margin-bottom:8px"><h2 style="margin:0;flex:1">'+U.esc(convAberta().titulo)+(convAberta().livre?' 💬':'')+'</h2></div>'+
+  '<div id="ia-anexos" style="margin-bottom:6px"></div>'+
+  '<div class="lin" style="margin-bottom:8px">'+
+  (Object.keys(U.proj.arquivos).length?'<button class="bt mini" id="ia-add-arq">📎 Anexar</button>':'')+
+  '<button class="bt mini" id="ia-cop-conv">📋 Copiar</button>'+
+  '<button class="bt mini" id="ia-lim">🧽 Limpar</button>'+
+  '</div>'+
+  '<div id="ia-log"></div>'+
+  '<div class="lin" style="margin-top:8px;flex-wrap:nowrap;gap:6px">'+
+  '<button class="mic-btn" id="ia-mic">🎤</button>'+
+  '<textarea id="ia-in" placeholder="Escreva ou fale (🎤). Enter envia, Shift+Enter pula linha." style="min-height:60px;flex:1"></textarea>'+
+  '</div>'+
+  '<div class="lin" style="margin-top:6px"><button class="bt f" id="ia-env">➤ Mandar</button><button class="bt" id="ia-parar-voz">🔇</button><span id="ia-st" class="m"></span></div>'+
+  '</div>';
+  const $=s=>U.$(s,el);
+  pintarLog();pintarAnexos();
+  $('#ia-livre').onclick=()=>{modoLivre=!modoLivre;convAberta().livre=modoLivre;desenhar()};
+  $('#ia-cfg-btn').onclick=()=>{abaCfg=!abaCfg;desenhar()};
+  if(abaCfg){
+    $('#ia-detectar').onclick=async()=>{
+      const chave=$('#ia-chave-input').value.trim();
+      if(!chave)return U.aviso('Cole a chave primeiro.','ruim');
+      const st=$('#ia-det-st');
+      const prov=detectarProv(chave);
+      if(prov){
+        const c2=cfg();c2.prov=prov;c2.chaves[prov]=chave;salvarCfg(c2);
+        st.textContent='✅ Detectado: '+PROV[prov].nome+'. Buscando modelos…';
+        try{const lista=await listarModelos();st.textContent='✅ '+PROV[prov].nome+' — '+lista.length+' modelo(s).';const dl=$('#ia-lista');if(dl)dl.innerHTML=lista.map(m=>'<option value="'+U.esc(m)+'">').join('');setTimeout(desenhar,400)}catch(e){st.textContent='✅ '+PROV[prov].nome+' (modelos: '+e.message+')';setTimeout(desenhar,400)}
+      }else{
+        st.textContent='🔍 Testando provedores…';
+        let achou=false;
+        for(const[k,p]of Object.entries(PROV)){if(p.semChave)continue;try{const c2=cfg();c2.prov=k;c2.chaves[k]=chave;salvarCfg(c2);const lista=await listarModelos();if(lista.length){st.textContent='✅ Funcionou como '+p.nome+'! '+lista.length+' modelo(s).';achou=true;setTimeout(desenhar,400);break}}catch(e){}}
+        if(!achou){const c2=cfg();c2.chaves[c2.prov]=chave;salvarCfg(c2);st.textContent='⚠️ Não detectei. Chave salva para '+PROV[c2.prov].nome+'. Escolha a IA manualmente.'}
+      }
+    };
+    $('#ia-prov').onchange=e=>{const c2=cfg();c2.prov=e.target.value;salvarCfg(c2);desenhar()};
+    $('#ia-modelo').onchange=()=>{const c2=cfg();c2.modelos[c2.prov]=$('#ia-modelo').value.trim();salvarCfg(c2)};
+    $('#ia-modelos').onclick=async()=>{const ch=$('#ia-chave-input');if(ch){const c2=cfg();c2.chaves[c2.prov]=ch.value.trim();salvarCfg(c2)}try{const l=await listarModelos();const dl=$('#ia-lista');if(dl)dl.innerHTML=l.map(m=>'<option value="'+U.esc(m)+'">').join('');U.aviso(l.length+' modelo(s).','ok')}catch(e){U.aviso(''+e.message,'ruim')}};
+    const velEl=$('#ia-vel');if(velEl)velEl.oninput=()=>{const c2=cfg();c2.velVoz=velEl.value;salvarCfg(c2);const vv=$('#ia-vel-val');if(vv)vv.textContent=velEl.value+'x'};
+    const vs=$('#ia-voz-sel');if(vs){const preencher=()=>{const vozes=window.speechSynthesis.getVoices();if(!vozes.length)return;vs.innerHTML=vozes.map((v,i)=>'<option value="'+i+'"'+(i===(parseInt(cfg().vozIdx)||0)?' selected':'')+'>'+v.name+'</option>').join('');vs.onchange=()=>{const c2=cfg();c2.vozIdx=vs.value;salvarCfg(c2)}};preencher();if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=preencher}
+    U.$$('[name=vis]',el).forEach(r=>r.onchange=()=>{const c2=cfg();c2.visProj=r.value;salvarCfg(c2);desenhar()});
+    U.$$('[data-arqvis]',el).forEach(cb=>cb.onchange=()=>{const c2=cfg();c2.arqsVisiveis=c2.arqsVisiveis||[];if(cb.checked){if(!c2.arqsVisiveis.includes(cb.dataset.arqvis))c2.arqsVisiveis.push(cb.dataset.arqvis)}else c2.arqsVisiveis=c2.arqsVisiveis.filter(x=>x!==cb.dataset.arqvis);salvarCfg(c2)});
+    $('#ia-regras-ok').onclick=()=>{const c2=cfg();c2.regras=$('#ia-regras').value;salvarCfg(c2);U.aviso('📜 Guardado.','ok')};
+    $('#ia-regras-volta').onclick=()=>{if(!confirm('Voltar ao padrão?'))return;const c2=cfg();c2.regras=REGRAS_PADRAO;salvarCfg(c2);desenhar()};
+    $('#ia-exp').onclick=exportarBackup;
+    $('#ia-imp-f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>importarBackup(ev.target.result);r.readAsText(f,'utf-8');e.target.value=''};
+  }
+  $('#cb-add').onclick=()=>{cerebro.push({id:'b'+Date.now(),texto:'',ativo:true});salvarCerebro();desenhar()};
+  U.$$('[data-cbi]',el).forEach(cb=>cb.onchange=()=>{cerebro[+cb.dataset.cbi].ativo=cb.checked;salvarCerebro()});
+  U.$$('[data-cbt]',el).forEach(ta=>ta.oninput=()=>{cerebro[+ta.dataset.cbt].texto=ta.value;salvarCerebro()});
+  U.$$('[data-cbd]',el).forEach(b=>b.onclick=()=>{cerebro.splice(+b.dataset.cbd,1);salvarCerebro();desenhar()});
+  $('#ia-nova').onclick=()=>{novaConversa();modoLivre=false;desenhar()};
+  el.addEventListener('click',e=>{
+    const ci=e.target.closest('[data-cid]');
+    if(ci&&!e.target.dataset.del&&!e.target.dataset.dlMd&&!e.target.dataset.dlHtml){convAtual=ci.dataset.cid;modoLivre=!!(conversas[convAtual]||{}).livre;arquivosAnexos=[];desenhar();return}
+    if(e.target.dataset.del){if(!confirm('Apagar?'))return;delete conversas[e.target.dataset.del];if(convAtual===e.target.dataset.del)convAtual='';salvarConversas();desenhar();return}
+    if(e.target.dataset.dlMd){baixarConv(e.target.dataset.dlMd,'md');return}
+    if(e.target.dataset.dlHtml){baixarConv(e.target.dataset.dlHtml,'html');return}
+    const cb=e.target.closest('.cod-copiar');if(cb){U.copiar(cb.dataset.codigo).then(ok=>{if(ok){cb.textContent='✅';setTimeout(()=>cb.textContent='📋 Copiar',2000)}else U.aviso('Não deixou copiar.','ruim')});return}
+    const fb=e.target.closest('[data-falar]');if(fb){falar(fb.dataset.falar);return}
+  });
+  const ba=$('#ia-add-arq');if(ba)ba.onclick=()=>{const ks=Object.keys(U.proj.arquivos).filter(k=>U.ehCodigo(k));if(!ks.length)return U.aviso('Nenhum arquivo de código.','ruim');const k=prompt('Arquivo para anexar:\n'+ks.slice(0,20).join('\n'));if(!k||U.proj.arquivos[k]==null)return U.aviso('Não encontrado.','ruim');if(arquivosAnexos.find(a=>a.caminho===k))return U.aviso('Já anexado.','av');arquivosAnexos.push({nome:k.split('/').pop(),caminho:k,texto:U.proj.arquivos[k]});pintarAnexos()};
+  $('#ia-cop-conv').onclick=async()=>{const cv=convAberta();U.aviso((await U.copiar(cv.msgs.map(m=>(m.role==='user'?'Você':'IA')+': '+m.content).join('\n\n')))?'📋 Copiado.':'Não deixou copiar.')};
+  $('#ia-lim').onclick=()=>{if(!confirm('Limpar conversa?'))return;convAberta().msgs=[];salvarConversas();pintarLog()};
+  $('#ia-mic').onclick=()=>iniciarVoz(t=>{const inp=$('#ia-in');if(inp)inp.value=(inp.value?inp.value+' ':'')+t});
+  $('#ia-parar-voz').onclick=()=>{if(window.speechSynthesis)window.speechSynthesis.cancel()};
+  $('#ia-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enviar()}});
+  $('#ia-env').onclick=enviar;
+}
+function pintarAnexos(){const el2=U.$('#ia-anexos',el);if(!el2)return;if(!arquivosAnexos.length){el2.innerHTML='';return}el2.innerHTML='<div class="m">📎</div>'+arquivosAnexos.map((a,i)=>'<span class="arq-chip">'+U.esc(a.nome)+'<button data-ri="'+i+'">×</button></span>').join('');el2.onclick=e=>{const b=e.target.closest('[data-ri]');if(!b)return;arquivosAnexos.splice(+b.dataset.ri,1);pintarAnexos()}}
+function pintarLog(){const log=U.$('#ia-log',el);if(!log)return;const msgs=convAberta().msgs;if(!msgs.length){log.innerHTML='<div class="m" style="text-align:center;padding:20px">Nenhuma mensagem.<br>Escreva ou toque em 🎤.</div>';return}log.innerHTML=msgs.map(m=>'<div class="msg '+(m.role==='user'?'eu':'ia')+'">'+( m.role==='user'?'<div>'+U.esc(m.content).replace(/\n/g,'<br>')+'</div>':fmt(m.content))+'<div class="msg-hora">'+(m.hora?new Date(m.hora).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'')+( m.role==='assistant'?'&nbsp;<button class="bt mini" data-falar="'+U.esc(m.content.slice(0,600))+'" style="padding:2px 6px;font-size:11px">🔊</button>':'')+'</div></div>').join('');log.scrollTop=log.scrollHeight}
+async function enviar(){const inp=U.$('#ia-in',el);if(!inp)return;const txt=inp.value.trim();if(!txt)return;inp.value='';const cv=convAberta();let conteudo=txt;if(arquivosAnexos.length){conteudo+='\n\n'+arquivosAnexos.map(a=>'📎 '+a.caminho+':\n```\n'+a.texto.slice(0,8000)+'\n```').join('\n\n');arquivosAnexos=[];pintarAnexos()}const ctx=contextoProj();if(ctx)conteudo+=ctx;cv.msgs.push({role:'user',content:conteudo,hora:Date.now()});if(cv.msgs.length===1)cv.titulo=tituloAuto(cv.msgs);cv.quando=Date.now();pintarLog();const st=U.$('#ia-st',el),btn=U.$('#ia-env',el);if(st)st.textContent='⏳';if(btn)btn.disabled=true;try{const resp=await perguntar(cv.msgs.slice(-10).map(m=>({role:m.role,content:m.content})));cv.msgs.push({role:'assistant',content:resp,hora:Date.now()})}catch(e){cv.msgs.push({role:'assistant',content:'❌ '+e.message,hora:Date.now()})}if(st)st.textContent='';if(btn)btn.disabled=false;salvarConversas();pintarLog()}
+U.ia={montar(e){el=e;carregarTudo().then(()=>{if(!convAtual||!conversas[convAtual])novaConversa();desenhar()});U.on('ia-arquivo',k=>{if(U.proj.arquivos[k]==null)return;if(!convAtual||!conversas[convAtual])novaConversa();arquivosAnexos=[{nome:k.split('/').pop(),caminho:k,texto:U.proj.arquivos[k]}];desenhar()})},perguntar,cfg,PROV,REGRAS_PADRAO};
+})(window.U);
+</script>
+<script>
+/* 50-converter */
+(function(U){'use strict';
+let el,atual='',alvo='react',partes=[],parteI=0,parando=null;
+const TAM=()=>+(localStorage.getItem('upu-tam')||12000);
+function nomeSaida(k){if(alvo==='react')return k.replace(/\.tsx$/i,'.jsx').replace(/\.ts$/i,'.js');return k.replace(/\.(tsx|jsx|ts)$/i,'.js')}
+const ALVOS={react:'JavaScript com React (JSX), SEM TypeScript.',puro:'HTML + JavaScript PURO, SEM React.'};
+function assinatura(t){return(t.match(/^\s*export\s+(default\s+)?(async\s+)?(function|const|class|let)?\s*\w*[^\n{=]*/gm)||[]).slice(0,12).join('\n')}
+function pedido(k,i,n,extra){const m=U.mapa.ultimo,deps=(m.deps[k]||[]),rotas=(m.rotas[k]||[]);let t='CONVERTA: '+k+(n>1?' (PARTE '+(i+1)+'/'+n+')':'')+'\nVai virar: '+nomeSaida(k)+'\nAlvo: '+ALVOS[alvo]+'\n';if(deps.length)t+='\nUsa:\n'+deps.map(d=>'- '+d+(U.conv[d]?' → '+U.conv[d].nome+(assinatura(U.conv[d].saida)?'\n  exporta:\n  '+assinatura(U.conv[d].saida).replace(/\n/g,'\n  '):''):'')).join('\n')+'\n';if(rotas.length)t+='\nRotas: '+rotas.join(', ')+'\n';if(n>1)t+='\nSÓ esta parte.\n';if(extra)t+='\nEXTRA: '+extra+'\n';return t+'\n```'+(U.ext(k)||'txt')+'\n'+partes[i]+'\n```'}
+function codigoDe(resp){const blocos=[...String(resp).matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(m=>m[1]);if(!blocos.length)return String(resp).trim();return blocos.sort((a,b)=>b.length-a.length)[0].replace(/\n$/,'')}
+const linhas=(resp,rot)=>{const m=new RegExp('^\\s*'+rot+':\\s*(.+)$','gim');return[...String(resp).matchAll(m)].map(x=>x[1].trim())};
+function guardar(k,saidaPartes,resp,modelo){const r=U.conv[k]||{};U.conv[k]={nome:nomeSaida(k),saida:saidaPartes.join('\n'),partes:saidaPartes,quando:Date.now(),modelo:modelo||r.modelo||'colado',alvo,rotas:[...new Set((r.rotas||[]).concat(linhas(resp,'ROTAS').join(',').split(/,\s*/).filter(Boolean)))],falta:[...new Set((r.falta||[]).concat(linhas(resp,'FALTA')))]};U.salvar();U.emit('convertido',k)}
+function preparar(k){atual=k;partes=U.fatiar(U.proj.arquivos[k]||'',TAM());parteI=0}
+function desenhar(){const m=U.mapa.ultimo,ord=m.ordem;if(!ord.length){el.innerHTML='<div class="c"><h2>🔁 Converter</h2><p class="m">Importe um projeto em 📁 Projeto.</p></div>';return}if(!atual||!U.proj.arquivos[atual])preparar(ord.find(k=>!U.conv[k])||ord[0]);const cv=U.conv[atual],feitos=ord.filter(k=>U.conv[k]).length,n=partes.length;el.innerHTML='<div class="c"><h2>🔁 Converter</h2><div class="lin"><select id="cv-arq" style="flex:1;min-width:200px">'+ord.map((k,i)=>'<option value="'+U.esc(k)+'"'+(k===atual?' selected':'')+'>'+(U.conv[k]?'✅ ':'')+(i+1)+'. '+U.esc(k)+'</option>').join('')+'</select><button class="bt" id="cv-prox">⏭</button></div><div class="m" style="margin-top:4px">'+feitos+'/'+ord.length+' · '+U.tam((U.proj.arquivos[atual]||'').length)+(n>1?' → <b>'+n+' partes</b>':'')+'</div><div class="lin" style="margin-top:8px"><label>Virar <select id="cv-alvo"><option value="react"'+(alvo==='react'?' selected':'')+'>⚛ React</option><option value="puro"'+(alvo==='puro'?' selected':'')+'>🧱 HTML puro</option></select></label><label class="m">Parte <select id="cv-tam">'+[6000,12000,24000,48000].map(v=>'<option'+(v===TAM()?' selected':'')+' value="'+v+'">'+v/1000+'k</option>').join('')+'</select></label></div><textarea id="cv-extra" placeholder="Pedido a mais (opcional)" style="min-height:50px;margin-top:8px"></textarea><div class="lin" style="margin-top:8px"><button class="bt f" id="cv-ia">🤖 Converter'+(n>1?' ('+n+'p)':'')+'</button><button class="bt" id="cv-parar" hidden>⏹</button><button class="bt" id="cv-copiar">📋 Copiar pedido</button></div><details style="margin-top:8px"><summary>📥 Colar resposta</summary><textarea id="cv-cola"></textarea><button class="bt f" id="cv-cola-ok">📥 Guardar</button></details><div id="cv-st" class="m" style="margin-top:6px"></div><details style="margin-top:8px"><summary>📄 Original</summary><pre class="cod">'+U.esc((U.proj.arquivos[atual]||'').slice(0,150000))+'</pre></details></div>'+(cv?'<div class="c"><h2>✅ <code>'+U.esc(cv.nome)+'</code></h2><div class="m">'+new Date(cv.quando).toLocaleString('pt-BR')+' · '+U.esc(cv.modelo||'')+'</div>'+(cv.falta&&cv.falta.length?'<div class="m" style="color:var(--av)">⚠️ FALTA: '+U.esc(cv.falta.join(' · '))+'</div>':'')+'<textarea id="cv-saida" style="min-height:240px">'+U.esc(cv.saida)+'</textarea><div class="lin"><button class="bt" id="cv-salvar">💾</button><button class="bt" id="cv-ver">👁</button><button class="bt" id="cv-cp2">📋</button><button class="bt" id="cv-baixa1">⬇</button><button class="bt" id="cv-desfaz">🗑</button></div></div>':'')+'<div class="c"><h2>📦 Levar</h2><div class="lin"><button class="bt f" id="cv-zip">📦 .zip</button><button class="bt" id="cv-claude">📤 Claude</button>'+(U.noPC?'<button class="bt" id="cv-exe">📦 .exe</button>':'')+'</div></div>';
+const $=s=>U.$(s,el),st=t=>{$('#cv-st').textContent=t};
+$('#cv-arq').onchange=e=>{preparar(e.target.value);desenhar()};
+$('#cv-prox').onclick=()=>{const k=ord.find(x=>!U.conv[x]);if(!k)return U.aviso('🎉 Todos convertidos!','ok');preparar(k);desenhar()};
+$('#cv-alvo').onchange=e=>{alvo=e.target.value};
+$('#cv-tam').onchange=e=>{try{localStorage.setItem('upu-tam',e.target.value)}catch(x){}preparar(atual);desenhar()};
+$('#cv-copiar').onclick=async()=>{U.aviso((await U.copiar(pedido(atual,parteI,n,$('#cv-extra').value.trim())))?'📋 Copiado.':'Não deixou copiar.',null,5000)};
+$('#cv-cola-ok').onclick=()=>{const r=$('#cv-cola').value;if(!r.trim())return U.aviso('Cole a resposta.','ruim');const ant=(U.conv[atual]&&U.conv[atual].partes)||[],novo=ant.slice();novo[parteI]=codigoDe(r);guardar(atual,n>1?novo.slice(0,Math.max(novo.length,parteI+1)).map(x=>x||''):[codigoDe(r)],r,'colado');if(n>1&&parteI+1<n){parteI++;U.aviso('📥 Parte guardada.','ok',5000)}else U.aviso('✅ Guardado.','ok');desenhar()};
+$('#cv-ia').onclick=async()=>{const extra=$('#cv-extra').value.trim(),b=$('#cv-ia');b.disabled=true;$('#cv-parar').hidden=false;parando=new AbortController();const saidas=[],c=U.ia.cfg();let resps='';try{for(let i=0;i<n;i++){st('🤖'+(n>1?' '+( i+1)+'/'+n:'')+'…');const msgs=[{role:'user',content:pedido(atual,i,n,extra)+(i>0?'\n\n(anterior:)\n'+saidas[i-1].split('\n').slice(-20).join('\n'):'')}];const r=await U.ia.perguntar(msgs,{signal:parando.signal});saidas.push(codigoDe(r));resps+='\n'+r}guardar(atual,saidas,resps,(U.ia.PROV[c.prov]||{}).nome);U.aviso('✅ Convertido.','ok',5000);desenhar()}catch(e){st('❌ '+(e.name==='AbortError'?'parado.':e.message));b.disabled=false;$('#cv-parar').hidden=true}};
+$('#cv-parar').onclick=()=>parando&&parando.abort();
+if(cv){$('#cv-salvar').onclick=()=>{U.conv[atual].saida=$('#cv-saida').value;U.conv[atual].partes=[$('#cv-saida').value];U.salvar();U.emit('convertido',atual);U.aviso('💾 Guardado.','ok')};$('#cv-ver').onclick=()=>{U.emit('previa-arquivo',atual);U.abrirAba('previa')};$('#cv-cp2').onclick=async()=>U.aviso((await U.copiar($('#cv-saida').value))?'📋 Copiado.':'Não deixou copiar.');$('#cv-baixa1').onclick=()=>U.baixar(cv.nome.split('/').pop(),$('#cv-saida').value);$('#cv-desfaz').onclick=()=>{if(!confirm('Desfazer?'))return;delete U.conv[atual];U.salvar();U.emit('convertido',atual);desenhar()}}
+$('#cv-zip').onclick=()=>pacote(false);$('#cv-claude').onclick=()=>pacote(true);const ex=$('#cv-exe');if(ex)ex.onclick=()=>{U.abrirAba('terminal');U.gerarExe()}}
+async function pacote(paraClaude){if(!window.JSZip)return U.aviso('Precisa de internet.','ruim');const z=new JSZip(),nome=(U.proj.nome||'projeto').replace(/[^\w.-]+/g,'_'),ks=Object.keys(U.conv);if(!ks.length&&!paraClaude)return U.aviso('Nenhum arquivo convertido.','ruim');for(const k of ks)z.file('convertido/'+U.conv[k].nome,U.conv[k].saida);for(const[k,t]of Object.entries(U.proj.arquivos))if(!U.conv[k]&&!/\.(tsx?|jsx)$/i.test(k))z.file('convertido/'+k,t);const m=U.mapa.calcular();z.file('MAPA.md',U.mapa.md(m));if(paraClaude)for(const[k,t]of Object.entries(U.proj.arquivos))z.file('original/'+k,t);const b=await z.generateAsync({type:'blob',compression:'DEFLATE'});U.compartilhar(nome+(paraClaude?'-claude':'-convertido')+'.zip',b,'application/zip')}
+U.converter={montar(e){el=e;U.on('projeto',()=>{atual='';if(el.closest('.painel.on'))desenhar()});U.on('escolher',k=>{preparar(k);desenhar()});desenhar()},desenhar,nomeSaida};
+})(window.U);
+</script>
+<script>
+/* previa-viva */
+(function(){'use strict';
+const BABEL='https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js';
+const REACT='18.3.1';
+const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',ico:'image/x-icon',svg:'image/svg+xml',woff2:'font/woff2',woff:'font/woff',ttf:'font/ttf',otf:'font/otf',mp3:'audio/mpeg',mp4:'video/mp4',wav:'audio/wav',json:'application/json',txt:'text/plain',md:'text/plain',csv:'text/csv',html:'text/html',htm:'text/html',xml:'application/xml',css:'text/css',js:'text/javascript',webmanifest:'application/json',pdf:'application/pdf'};
+const ext=p=>(p.split('.').pop()||'').toLowerCase();
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)};
+const RE_IMP=/(\bimport\s*(?:[\w$*{}\s,]+?\s*from\s*)?|\bexport\s*(?:\*\s*(?:as\s+\w+\s*)?|\{[^}]*\}\s*)from\s*|\bimport\s*\(\s*)(['"])([^'"]+)\2/g;
+let babelP=null;
+const carregarBabel=()=>window.Babel?Promise.resolve():(babelP=babelP||new Promise((ok,erro)=>{const s=document.createElement('script');s.src=BABEL;s.onload=ok;s.onerror=()=>{babelP=null;erro(new Error('não baixou o Babel'))};document.head.appendChild(s)}));
+async function montar(arquivos,idx){const M=new Map(arquivos.map(a=>[a.p.replace(/^\.?\//,''),a.u8]));const dec=new TextDecoder('utf-8',{fatal:false}),txt=p=>dec.decode(M.get(p));const avisos=[],usados=new Set([idx]);const dirDe=p=>p.includes('/')?p.slice(0,p.lastIndexOf('/')+1):'';const norm=p=>{const o=[];for(const s of p.split('/')){if(s==='..')o.pop();else if(s&&s!=='.')o.push(s)}return o.join('/')};const EXTS=['','.js','.mjs','.ts','.tsx','.jsx','.json','/index.js','/index.ts','/index.tsx','/index.jsx'];const achar=b=>{for(const e of EXTS)if(M.has(b+e))return b+e;return null};const base=dirDe(idx);function resolver(de,esp){esp=esp.split(/[?#]/)[0];if(!esp||/^(https?:|data:|blob:|\/\/|#|mailto:|javascript:)/i.test(esp))return null;if(esp.startsWith('/'))return achar(norm(esp.slice(1)))||achar(norm(base+esp.slice(1)))||achar(norm('client/'+esp.slice(1)))||achar(norm('public/'+esp.slice(1)));if(/^[@~]\//.test(esp)){for(const b of['client/src/','src/',base+'src/','']){const r=achar(norm(b+esp.slice(2)));if(r)return r}return null}if(esp.startsWith('@shared/'))return achar(norm('shared/'+esp.slice(8)));if(esp.startsWith('@assets/'))return achar(norm('attached_assets/'+esp.slice(8)));if(esp.startsWith('.'))return achar(norm(dirDe(de)+esp));return achar(norm(dirDe(de)+esp))}
+const dataUri=p=>{usados.add(p);return'data:'+(MIME[ext(p)]||'application/octet-stream')+';base64,'+b64(M.get(p))};
+const cssCom=(css,de)=>css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,(t,q,u)=>{const r=resolver(de,u);return r?'url('+dataUri(r)+')':t}).replace(/@import\s+(?:url\()?\s*['"]([^'"]+)['"]\s*\)?\s*;/g,(t,u)=>{const r=resolver(de,u);return r?(usados.add(r),cssCom(txt(r),r)):t});
+const mods=new Map(),pacotes=new Set(),cssMod=[];let precisaBabel=false;
+async function modulo(p,codigoInline){const chave=codigoInline!=null?p+'#inline'+mods.size:p;if(mods.has(chave))return chave;mods.set(chave,{js:'',deps:[]});if(codigoInline==null)usados.add(p);const e=ext(p);if(codigoInline==null&&e==='css'){cssMod.push(cssCom(txt(p),p));mods.get(chave).js='export default {};';return chave}if(codigoInline==null&&e==='json'){mods.get(chave).js='export default '+txt(p)+';';return chave}if(codigoInline==null&&!/^(js|mjs|cjs|ts|tsx|jsx)$/.test(e)){mods.get(chave).js='export default '+JSON.stringify(dataUri(p))+';';return chave}let js=codigoInline!=null?codigoInline:txt(p);if(/^(ts|tsx|jsx)$/.test(e)||(e==='js'&&/<[A-Z][\w.]*[\s/>]|return\s*\(\s*</.test(js)&&/from\s+['"]react['"]/.test(js))){precisaBabel=true;await carregarBabel();try{js=Babel.transform(js,{filename:p,sourceType:'module',presets:[['typescript',{isTSX:e!=='ts',allExtensions:true}],['react',{runtime:'automatic'}]]}).code}catch(x){avisos.push('❌ '+p+': '+String(x.message).split('\n')[0])}}const deps=[],achados=[];js.replace(RE_IMP,(all,pre,q,esp)=>{achados.push(esp);return all});for(const esp of achados){if(!/^[./~]/.test(esp)&&!/^@(\/|shared\/|assets\/)/.test(esp)){pacotes.add(esp);continue}const r=resolver(p,esp);if(!r){avisos.push('⚠️ '+p+' chama "'+esp+'" que não existe');continue}deps.push([esp,await modulo(r)])}js=js.replace(RE_IMP,(all,pre,q,esp)=>{const d=deps.find(x=>x[0]===esp);return d?pre+q+'sk-mod:'+d[1]+q:all});js=js.replace(/import\.meta\.env/g,'(window.__ENV__)');Object.assign(mods.get(chave),{js,deps:deps.map(d=>d[1])});return chave}
+let h=txt(idx);const entradas=[];h=h.replace(/<link\b[^>]*rel=["']?stylesheet["']?[^>]*>/gi,t=>{const m=t.match(/href=["']([^"']+)["']/i),r=m&&resolver(idx,m[1]);if(!r)return t;usados.add(r);return'<style data-de="'+r+'">'+cssCom(txt(r),r)+'</style>'});h=h.replace(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi,(t,a,css)=>/data-de=/.test(a)?t:'<style'+a+'>'+cssCom(css,idx)+'</style>');h=h.replace(/(<(?:img|source|video|audio|link)\b[^>]*?\b(?:src|href|poster)=["'])([^"']+)(["'])/gi,(t,a1,s,a3)=>{if(/rel=["']?(stylesheet|manifest)/i.test(t))return t;const r=resolver(idx,s);return r?a1+dataUri(r)+a3:t});h=h.replace(/<link\b[^>]*rel=["']?manifest["']?[^>]*>/gi,'');const scripts=[];h=h.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi,(t,attrs,corpo)=>{scripts.push({attrs,corpo});return'\u0000S'+(scripts.length-1)+'\u0000'});const prontos=[];for(const s of scripts){const src=(s.attrs.match(/\bsrc=["']([^"']+)["']/i)||[])[1],mod=/type=["']module["']/i.test(s.attrs);if(src){const r=resolver(idx,src);if(!r){prontos.push(/^(https?:)?\/\//i.test(src)?'<script'+s.attrs+'></'+'script>':'<!-- faltou: '+src+' -->');continue}if(mod||/\.(tsx?|jsx)$/i.test(r)||/^\s*(import|export)\s/m.test(txt(r))){const k=await modulo(r);entradas.push(k);prontos.push('<!-- módulo: '+r+' -->')}else{usados.add(r);prontos.push('<script'+s.attrs.replace(/\s*\bsrc=["'][^"']*["']/i,'')+'>'+txt(r).replace(/<\/script/gi,'<\\/script')+'\n</'+'script>')}}else if(mod){const k=await modulo(idx,s.corpo);entradas.push(k);prontos.push('<!-- inline -->')}else prontos.push('<script'+s.attrs+'>'+s.corpo+'</'+'script>')}
+h=h.replace(/\u0000S(\d+)\u0000/g,(t,i)=>prontos[+i]);
+const ordem=[],vis=new Map();const visita=k=>{if(vis.get(k)===2)return;if(vis.get(k)===1){avisos.push('🔁 ciclo: '+k);return}vis.set(k,1);(mods.get(k)||{deps:[]}).deps.forEach(visita);vis.set(k,2);ordem.push(k)};entradas.forEach(visita);
+const dados={};let tam=0;for(const[p,u8]of M){if(/\.(json|txt|md|csv|html?|svg|xml|webmanifest)$/i.test(p)&&u8.length<1.5e6&&tam<6e6){dados[p]=b64(u8);tam+=u8.length}}
+const mapa={react:'https://esm.sh/react@'+REACT,'react/jsx-runtime':'https://esm.sh/react@'+REACT+'/jsx-runtime','react-dom':'https://esm.sh/react-dom@'+REACT+'?external=react','react-dom/client':'https://esm.sh/react-dom@'+REACT+'/client?external=react'};pacotes.forEach(x=>{if(!mapa[x])mapa[x]='https://esm.sh/'+x+'?external=react,react-dom'});
+const runtime='(function(){var faixa=null;function aviso(t,c){if(!faixa){faixa=document.createElement("div");faixa.style.cssText="position:fixed;left:0;right:0;top:0;z-index:2147483647;max-height:40vh;overflow:auto;background:#7f1d1d;color:#fff;font:13px/1.4 system-ui;padding:6px 10px;white-space:pre-wrap";faixa.onclick=function(){faixa.style.maxHeight=faixa.style.maxHeight==="22px"?"40vh":"22px"};(document.body||document.documentElement).appendChild(faixa)}var d=document.createElement("div");if(c)d.style.color=c;d.textContent=t;faixa.appendChild(d)}window.__aviso=aviso;window.__ENV__={MODE:"production",DEV:false,PROD:true,BASE_URL:"/"};addEventListener("error",function(e){aviso("❌ "+(e.message||"erro")+(e.lineno?" linha "+e.lineno:""))});addEventListener("unhandledrejection",function(e){aviso("❌ "+(e.reason&&e.reason.message||e.reason))});var D='+JSON.stringify(dados)+',B='+JSON.stringify(base)+';function achar(u){u=String(u&&u.url||u).split("#")[0].split("?")[0];if(/^(https?:|data:|blob:)/.test(u)&&u.indexOf(location.origin)!==0)return null;u=u.replace(location.origin,"").replace(/^\\.?\\//,"");var t=[u,B+u,decodeURIComponent(u)];for(var i=0;i<t.length;i++){var k=t[i].split("/").reduce(function(a,s){if(s==="..")a.pop();else if(s&&s!==".")a.push(s);return a},[]).join("/");if(D[k])return k}return null}function bin(k){var s=atob(D[k]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}var T={json:"application/json",html:"text/html",htm:"text/html",svg:"image/svg+xml",xml:"application/xml",csv:"text/csv"};var f0=window.fetch;window.fetch=function(u,o){var k=achar(u);if(k)return Promise.resolve(new Response(bin(k),{status:200,headers:{"Content-Type":T[k.split(".").pop()]||"text/plain;charset=utf-8"}}));var s=String(u&&u.url||u);if(/^\\/(api|auth)\\b/.test(s)){aviso("🔌 sem servidor: "+s,"#fde68a");return Promise.resolve(new Response(JSON.stringify({erro:"sem servidor"}),{status:503,headers:{"Content-Type":"application/json"}}))}return f0.apply(this,arguments)};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var k=achar(u);if(k)arguments[1]=URL.createObjectURL(new Blob([bin(k)]));return xo.apply(this,arguments)};try{localStorage.getItem("x")}catch(e){aviso("⚠️ Sem localStorage.","#fde68a")}})();';
+const carregador=ordem.length?'const L='+JSON.stringify(ordem)+',E='+JSON.stringify(entradas)+',U={};for(const p of L){const el=document.querySelector(\'script[data-p="\'+CSS.escape(p)+\'"]\');let t=el?el.textContent:"";t=t.replace(/(["\'])sk-mod:([^"\']+)\\1/g,(a,q,d)=>q+(U[d]||"data:text/javascript,")+q);U[p]=URL.createObjectURL(new Blob([t],{type:"text/javascript"}))}for(const e of E){try{await import(U[e])}catch(x){window.__aviso("❌ "+(x&&x.message||x))}}':'';
+const S=t=>t.replace(/<\/script/gi,'<\\/script');let cab='<script>'+runtime+'</'+'script>'+(pacotes.size||precisaBabel?'<script type="importmap">'+JSON.stringify({imports:mapa})+'</'+'script>':'')+(cssMod.length?'<style>'+cssMod.join('\n')+'</style>':'');if(/tailwind|@apply|className=["'][^"']*\b(flex|grid|p-\d|text-\w+)\b/.test([...mods.values()].map(m=>m.js).join('')+cssMod.join('')))cab+='<script src="https://cdn.tailwindcss.com/3.4.16"></'+'script>';h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+cab):cab+h;const corpo=ordem.map(k=>'<script type="text/plain" data-p="'+k.replace(/"/g,'&quot;')+'">'+S(mods.get(k).js)+'</'+'script>').join('\n')+(carregador?'\n<script type="module">'+carregador+'</'+'script>':'');const i=h.toLowerCase().lastIndexOf('</body>');h=i>=0?h.slice(0,i)+corpo+h.slice(i):h+corpo;if(!/<!doctype/i.test(h))h='<!doctype html>\n'+h;return{html:h,avisos:[...new Set(avisos)],usados:usados.size+mods.size,modulos:mods.size}}
+window.AIS_previaViva=montar;
+})();
+</script>
+<script>
+/* 60-previa */
+(function(U){'use strict';
+let el,modo='convertido',soArq='',erros=[],rotas=[];
+const enc=new TextEncoder();
+const ESPIA='<script>(function(){var P=parent;function m(o){try{P.postMessage(o,"*")}catch(e){}}addEventListener("error",function(e){m({upuErro:(e.message||"erro")+(e.filename?" ("+e.filename.split("/").pop()+":"+e.lineno+")":"")})});addEventListener("unhandledrejection",function(e){m({upuErro:"promessa: "+((e.reason&&e.reason.message)||e.reason)})});var F=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);if(/\\/api\\//.test(s))m({upuRota:((o&&o.method)||"GET").toUpperCase()+" "+s.replace(/^https?:\\/\\/[^/]+/,"")});return F.apply(this,arguments)};var X=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(me,u){if(/\\/api\\//.test(String(u)))m({upuRota:String(me).toUpperCase()+" "+u});return X.apply(this,arguments)};var CE=console.error;console.error=function(){m({upuErro:[].map.call(arguments,function(x){return x&&x.message||String(x)}).join(" ").slice(0,300)});return CE.apply(console,arguments)}})();<\/script>';
+function conjunto(comConv){const A=Object.assign({},U.proj.arquivos);if(comConv)for(const[k,c]of Object.entries(U.conv)){delete A[k];A[c.nome]=c.saida;const velho=k.split('/').pop(),novo=c.nome.split('/').pop();if(velho!==novo)for(const h of Object.keys(A))if(/\.html?$/i.test(h))A[h]=A[h].split(velho).join(novo)}return A}
+const lista=A=>Object.entries(A).map(([p,t])=>({p,u8:enc.encode(t)}));
+const achaIndex=A=>['index.html','client/index.html','public/index.html','src/index.html'].find(k=>A[k]!=null)||Object.keys(A).find(k=>/(^|\/)index\.html?$/i.test(k));
+function espiar(html){return/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+ESPIA):ESPIA+html}
+async function rodar(){erros=[];rotas=[];pintarLista();const fr=U.$('#pv-q',el),st=U.$('#pv-st',el);if(!Object.keys(U.proj.arquivos).length){st.textContent='Importe um projeto primeiro.';return}let A,idx;if(modo==='arquivo'&&soArq){A=conjunto(true);const c=U.conv[soArq],nome=c?c.nome:soArq;if(/\.html?$/i.test(nome)){fr.srcdoc=espiar(A[nome]);st.textContent='Mostrando '+nome;return}const rel='../'+nome;A['__previa/index.html']='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+Object.keys(A).filter(k=>/\.css$/i.test(k)&&!k.startsWith('__')).slice(0,6).map(k=>'<link rel="stylesheet" href="../'+k+'">').join('')+'</head><body><div id="root"></div><script type="module" src="./main.jsx"><\/script></body></html>';A['__previa/main.jsx']=/\.(jsx|tsx)$/i.test(nome)?'import React from "react";\nimport { createRoot } from "react-dom/client";\nimport * as M from "'+rel+'";\nconst C = M.default || Object.values(M).find((x) => typeof x === "function");\ncreateRoot(document.getElementById("root")).render(C ? React.createElement(C) : React.createElement("pre", null, "Sem componente: " + Object.keys(M).join(", ")));\n':'import * as M from "'+rel+'";\nconst d = document.getElementById("root");\nconst f = M.default || Object.values(M).find((x) => typeof x === "function");\nif (typeof f === "function") { try { const r = f(d); if (r instanceof Node) d.appendChild(r); } catch (e) { d.textContent = "Erro: " + e.message; } } else d.textContent = "Exporta: " + Object.keys(M).join(", ");\n';idx='__previa/index.html'}else{A=conjunto(modo==='convertido');idx=achaIndex(A);if(!idx){st.textContent='Não achei o index.html.';return}}if(!window.AIS_previaViva){st.textContent='Motor da prévia não carregou.';return}st.textContent='⏳ montando…';try{const r=await window.AIS_previaViva(lista(A),idx);fr.srcdoc=espiar(r.html);st.textContent=(modo==='original'?'📱 Original':modo==='convertido'?'✨ Convertido':'📄 '+soArq)+(r.avisos&&r.avisos.length?' · '+r.avisos.slice(0,3).join(' · '):'')}catch(e){st.textContent='❌ '+e.message}}
+function pintarLista(){const l=U.$('#pv-lista',el);if(!l)return;const rs=[...new Set(rotas)],es=[...new Set(erros)];l.innerHTML=(es.length?'<h3>❌ Erros</h3><pre class="cod">'+U.esc(es.join('\n'))+'</pre>':'<div class="m">Sem erro.</div>')+(rs.length?'<h3>🔌 Rotas</h3><pre class="cod">'+U.esc(rs.join('\n'))+'</pre>':'')+(es.length?'<button class="bt" id="pv-cop">📋 Copiar para a IA</button>':'');const b=U.$('#pv-cop',el);if(b)b.onclick=async()=>U.aviso((await U.copiar('Erros:\n'+es.join('\n')+'\nRotas:\n'+rs.join('\n')))?'📋 Copiado.':'Não deixou copiar.')}
+addEventListener('message',e=>{const d=e.data||{};if(d.upuErro){erros.push(String(d.upuErro));pintarLista()}if(d.upuRota){rotas.push(String(d.upuRota));pintarLista()}});
+function desenhar(){el.innerHTML='<div class="c"><h2>👁 Prévia</h2><div class="lin"><label><input type="radio" name="pv" value="original"'+(modo==='original'?' checked':'')+'> 📱 Original</label><label><input type="radio" name="pv" value="convertido"'+(modo==='convertido'?' checked':'')+'> ✨ Convertido</label>'+(soArq?'<label><input type="radio" name="pv" value="arquivo"'+(modo==='arquivo'?' checked':'')+'> 📄 '+U.esc(soArq.split('/').pop())+'</label>':'')+'<button class="bt f" id="pv-ir">▶ Rodar</button></div><div id="pv-st" class="m" style="margin:6px 0"></div><iframe id="pv-q" class="prev" title="Prévia"></iframe><div id="pv-lista"></div></div>';U.$$('[name=pv]',el).forEach(r=>r.onchange=()=>{modo=r.value});U.$('#pv-ir',el).onclick=rodar;pintarLista()}
+async function paginaMontada(comConv){const A=conjunto(comConv),idx=achaIndex(A);if(!idx)throw new Error('não achei o index.html');const r=await window.AIS_previaViva(lista(A),idx);return r.html}
+U.previa={conjunto,achaIndex,paginaMontada,montar(e){el=e;desenhar();U.on('previa-arquivo',k=>{soArq=k;modo='arquivo';desenhar();rodar()})},desenhar,rodar};
+})(window.U);
+</script>
+<script>
+/* 70-terminal */
+(function(U){'use strict';
+let el,ws=null,saida='',ehPC=false;
+const tok=()=>{try{return localStorage.getItem('sk_term_token')||''}catch(e){return''}};
+const ligado=()=>!!(ws&&ws.readyState===1);
+const PAI=U.PC||(()=>{try{return parent!==window&&parent.miniskPC&&parent.miniskPC.portas?parent.miniskPC:null}catch(e){return null}})();
+const PORTA=PAI&&PAI.portas.terminal?PAI.portas.terminal:7681;
+function escrever(t){t=String(t).replace(/\x1b\[[0-9;?]*[A-Za-z]/g,'').replace(/\x1b\][^\x07]*\x07/g,'').replace(/\r\n/g,'\n').replace(/\r/g,'').replace(/ ?SK-PC-TERMINAL os=\w+/,'');for(const ch of t){if(ch==='\b')saida=saida.slice(0,-1);else saida+=ch}if(saida.length>200000)saida=saida.slice(-150000);const o=U.$('#t-saida',el);if(o){o.textContent=saida;o.scrollTop=o.scrollHeight}}
+function status(t,ok){const s=U.$('#t-st',el);if(s){s.textContent=t;s.style.color=ok?'var(--ok)':'var(--m)'}}
+function conectar(){try{ws&&ws.close()}catch(e){}status('ligando…');try{ws=new WebSocket('ws://127.0.0.1:'+PORTA+'/ws',['tty'])}catch(e){status('❌ não ligou');return}ws.binaryType='arraybuffer';ws.onopen=()=>{ws.send(JSON.stringify({AuthToken:tok(),columns:110,rows:30}));status('✅ ligado',true)};ws.onmessage=e=>{const u8=new Uint8Array(e.data instanceof ArrayBuffer?e.data:new TextEncoder().encode(e.data));if(u8[0]!==48)return;const t=new TextDecoder('utf-8',{fatal:false}).decode(u8.subarray(1));if(t.includes('SK-TOKEN-ERRADO')){status('🔑 terminal pediu o CÓDIGO');U.$('#t-cod-cx',el).hidden=false;return}if(t.includes('SK-PC-TERMINAL')){ehPC=/os=win32/.test(t);status('✅ ligado no PC',true)}escrever(t)};ws.onerror=()=>{status('❌ não achei terminal');U.$('#t-ajuda',el).open=true};ws.onclose=()=>{if(!ligado()&&U.$('#t-cod-cx',el).hidden)status('⚪ desligado')}}
+const mandar=t=>{if(!ligado())return U.aviso('Ligue o terminal primeiro.','ruim');ws.send('0'+t)};
+const cmd=l=>mandar(l+'\r');
+async function levarProjeto(conv){if(!window.JSZip)return U.aviso('Precisa de internet.','ruim');if(!Object.keys(U.proj.arquivos).length)return U.aviso('Importe um projeto primeiro.','ruim');const nome=((U.proj.nome||'projeto')+(conv?'-convertido':'')).replace(/[^\w.-]+/g,'_'),z=new JSZip();const A=Object.assign({},U.proj.arquivos);if(conv)for(const[k,c]of Object.entries(U.conv)){delete A[k];A[c.nome]=c.saida}for(const[k,t]of Object.entries(A))z.file(k,t);U.baixar(nome+'.zip',await z.generateAsync({type:'blob',compression:'DEFLATE'}));const linha=ehPC?'cd /d "%USERPROFILE%\\Downloads" && mkdir "%USERPROFILE%\\sk-projetos\\'+nome+'" 2>nul & tar -xf "'+nome+'.zip" -C "%USERPROFILE%\\sk-projetos\\'+nome+'" && cd /d "%USERPROFILE%\\sk-projetos\\'+nome+'" && dir':'mkdir -p ~/sk-projetos/'+nome+' && cd ~/sk-projetos/'+nome+' && unzip -o ~/storage/downloads/'+nome+'.zip && ls';U.$('#t-linha',el).value=linha;U.aviso('⬇ Baixado. Quando terminar toque em ▶.','ok',6000)}
+function desenhar(){el.innerHTML='<div class="c"><h2>⌨️ Terminal</h2><div class="lin"><span id="t-st" class="m">⚪ desligado</span><span class="cresce"></span><button class="bt f" id="t-ligar">🔌 Ligar</button></div><div id="t-cod-cx" class="lin" hidden style="margin-top:6px"><input id="t-cod" placeholder="código da janela preta" style="flex:1;text-transform:uppercase"><button class="bt" id="t-cod-ok">🔑</button></div><div class="lin" id="t-rap" style="margin-top:8px"><button class="bt mini" data-c="ls">📂 ls</button><button class="bt mini" data-c="up">⬆ cd ..</button><button class="bt mini" data-c="npmi">📦 npm i</button><button class="bt mini" data-c="dev">▶ dev</button><button class="bt mini" data-c="build">🏗 build</button><button class="bt mini" data-c="c">⏹ Ctrl+C</button></div><div class="lin" style="margin-top:6px"><button class="bt mini" id="t-levar">📤 Levar original</button><button class="bt mini" id="t-levar2">📤 Levar convertido</button></div>'+(U.noPC?'<div class="lin" style="margin-top:6px"><button class="bt mini" id="t-verif">🧰 Verificar</button><button class="bt mini f" id="t-exe">📦 .exe</button></div><div id="t-inst"></div>':'')+'<pre id="t-saida"></pre><div class="lin" style="flex-wrap:nowrap"><input id="t-linha" placeholder="comando + Enter" autocomplete="off" autocapitalize="off" style="flex:1;font-family:Consolas,monospace"><button class="bt f" id="t-rodar">▶</button><button class="bt" id="t-limpar">🧽</button></div><details id="t-ajuda" style="margin-top:10px"><summary>❓ Como ligar</summary><div class="m"><b>Termux:</b> <code>pkg install ttyd unzip nodejs</code> + <code>termux-setup-storage</code> → <code>ttyd -W -p 7681 bash</code> → 🔌<br><b>PC:</b> abra pelo SK-Um-por-Um-PC.py.</div></details></div>';
+const $=s=>U.$(s,el);
+$('#t-saida').textContent=saida;
+$('#t-ligar').onclick=conectar;
+$('#t-cod-ok').onclick=()=>{try{localStorage.setItem('sk_term_token',$('#t-cod').value.trim().toUpperCase())}catch(e){}$('#t-cod-cx').hidden=true;conectar()};
+$('#t-limpar').onclick=()=>{saida='';$('#t-saida').textContent=''};
+const rodar=()=>{const l=$('#t-linha').value;$('#t-linha').value='';cmd(l)};
+$('#t-rodar').onclick=rodar;
+$('#t-linha').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rodar()}});
+$('#t-rap').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(c==='c')return mandar('\x03');cmd({ls:ehPC?'dir /o:gn':'ls -la',up:'cd ..',npmi:'npm install',dev:'npm run dev',build:'npx vite build'}[c])};
+if(U.noPC){$('#t-verif').onclick=verificar;$('#t-exe').onclick=gerarExe}
+$('#t-levar').onclick=()=>levarProjeto(false);
+$('#t-levar2').onclick=()=>levarProjeto(true)}
+const INSTALAR={'Python':'winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements','PyInstaller':'set "SKPY=python" & (where py >nul 2>nul && set "SKPY=py") & call %SKPY% -m pip install --user pyinstaller','Node.js':'winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements','Git':'winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements','Ollama':'winget install -e --id Ollama.Ollama --accept-source-agreements --accept-package-agreements'};
+async function verificar(){const cx=U.$('#t-inst',el);if(U.PC){if(!ligado()){conectar();await new Promise(r=>setTimeout(r,1200))}cx.innerHTML='<div class="lin">'+Object.keys(INSTALAR).map(k=>'<button class="bt mini" data-inst="'+U.esc(k)+'">⬇ '+U.esc(k)+'</button>').join('')+'</div>';el.addEventListener('click',e=>{const b=e.target.closest('[data-inst]');if(b)cmd(INSTALAR[b.dataset.inst])});cmd('echo === INSTALADO === & (python --version || echo Python: NAO) & (node --version || echo Node: NAO) & (git --version || echo Git: NAO) & (ollama --version || echo Ollama: NAO)');return}try{const j=await(await fetch('/pc/verificar')).json();cx.innerHTML='<div class="lista">'+j.itens.map(i=>'<div class="it"><span>'+(i.ok?'✅':'❌')+'</span><code>'+U.esc(i.nome)+'</code><span class="m">'+U.esc(i.ok?i.versao:'não tem')+'</span>'+(!i.ok&&INSTALAR[i.nome]?'<button class="bt mini" data-inst="'+U.esc(i.nome)+'">⬇</button>':'')+' </div>').join('')+'</div>'}catch(e){cx.innerHTML='<div class="m">❌ '+U.esc(e.message)+'</div>'}}
+async function gerarExe(){if(!Object.keys(U.proj.arquivos).length)return U.aviso('Importe um projeto primeiro.','ruim');if(!ligado()){conectar();await new Promise(r=>setTimeout(r,1200));if(!ligado())return U.aviso('Terminal não ligou.','ruim')}const nome=prompt('Nome do .exe:',(U.proj.nome||'MeuApp').replace(/[^\w-]+/g,'-'));if(!nome)return;const comConv=Object.keys(U.conv).length>0,A=U.previa.conjunto(comConv);let arquivos;try{if(Object.keys(A).some(k=>/\.(tsx|jsx|ts)$/i.test(k))||!A['index.html']){U.aviso('⏳ montando…','',6000);arquivos={'index.html':await U.previa.paginaMontada(comConv)}}else{arquivos={};for(const[k,t]of Object.entries(A))arquivos[k]=t}if(U.PC){const proj='sk-exe-'+nome.replace(/[^\w-]+/g,'-'),lista=Object.entries(arquivos).map(([k,t])=>({p:'app/'+k,t}));lista.push({p:'iniciar.py',t:LANCADOR.replace('__NOME__',nome)});const r=await fetch('http://127.0.0.1:'+U.PC.portas.ponte+'/enviar',{method:'POST',headers:{'Content-Type':'application/json','X-Codigo':U.PC.codigo||''},body:JSON.stringify({projeto:proj,arquivos:lista})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||r.status);cmd('pushd "'+j.pasta+'" && set "SKPY=python" & (where py >nul 2>nul && set "SKPY=py") & call %SKPY% -m PyInstaller --noconfirm --onefile --name "'+nome+'" --add-data "app;app" iniciar.py && copy /y "dist\\'+nome+'.exe" "%USERPROFILE%\\Downloads\\" && echo PRONTO: '+nome+'.exe');U.aviso('📦 Fazendo .exe…','ok',7000);return}const r=await fetch('/pc/preparar-exe',{method:'POST',headers:{'Content-Type':'application/json','x-sk-token':tok()},body:JSON.stringify({nome,arquivos})});const j=await r.json();if(!r.ok)throw new Error(j.erro||r.status);cmd(j.comando);U.aviso('📦 Fazendo .exe…','ok',7000)}catch(e){U.aviso('📦 '+e.message,'ruim',6000)}}
+const LANCADOR="# -*- coding: utf-8 -*-\nimport os,sys,zlib,threading,subprocess,webbrowser\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nNOME='__NOME__'\nAPP=os.path.join(getattr(sys,'_MEIPASS',os.path.dirname(os.path.abspath(__file__))),'app')\nPORTA=7800+zlib.crc32(NOME.encode())%150\nclass T(SimpleHTTPRequestHandler):\n extensions_map=dict(SimpleHTTPRequestHandler.extensions_map,**{'.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.wasm':'application/wasm'})\n def __init__(self,*a,**k):super().__init__(*a,directory=APP,**k)\n def log_message(self,*a):pass\nurl='http://127.0.0.1:%d/index.html'%PORTA\ntry:\n srv=ThreadingHTTPServer(('127.0.0.1',PORTA),T)\nexcept OSError:\n srv=None\nprint('='*50);print(' '+NOME+': '+url);print(' Feche esta janela para desligar.');print('='*50)\ntry:\n import subprocess\n for c in [r'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',r'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe']:\n  if os.path.isfile(c):\n   subprocess.Popen([c,'--app='+url]);break\n else:\n  webbrowser.open(url)\nexcept:webbrowser.open(url)\nif srv:srv.serve_forever()\n";
+U.gerarExe=gerarExe;
+U.terminal={montar(e){el=e;desenhar();if(U.noPC||PAI){ehPC=!PAI||/win/i.test(PAI.so||PAI.plataforma||'win32');setTimeout(conectar,300)}},desenhar:()=>{}};
+})(window.U);
+</script>
+<script>
+/* 99-app */
+(async function(U){'use strict';
+U.$('#ver').textContent='v'+U.versao;
+const raiz=document.documentElement,bt=U.$('#bt-tema');
+const pinta=()=>{bt.textContent=raiz.dataset.tema==='claro'?'☀️':'🌙'};
+pinta();
+bt.onclick=()=>{raiz.dataset.tema=raiz.dataset.tema==='claro'?'escuro':'claro';try{localStorage.setItem('upu-tema',raiz.dataset.tema)}catch(e){}pinta()};
+const MOD={projeto:U.projeto,mapa:U.mapa,converter:U.converter,previa:U.previa,terminal:U.terminal,ia:U.ia};
+U.abrirAba=n=>{U.$$('#abas button').forEach(b=>b.classList.toggle('on',b.dataset.aba===n));U.$$('.painel').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));if(n==='mapa'||n==='converter')MOD[n].desenhar();try{localStorage.setItem('upu-aba',n)}catch(e){}scrollTo(0,0)};
+U.$('#abas').onclick=e=>{const b=e.target.closest('[data-aba]');if(b)U.abrirAba(b.dataset.aba)};
+await U.carregar();
+for(const[n,m]of Object.entries(MOD)){try{m.montar(U.$('#p-'+n))}catch(e){console.error(e);U.$('#p-'+n).innerHTML='<div class="c">Erro: '+U.esc(e.message)+'</div>'}}
+let ab='projeto';try{ab=localStorage.getItem('upu-aba')||'projeto'}catch(e){}
+U.abrirAba(Object.keys(U.proj.arquivos).length?ab:'projeto');
+})(window.U);
+</script>
+</body>
+</html>
