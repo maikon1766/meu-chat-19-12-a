@@ -1,1 +1,2 @@
-pandoc manual.md -f markdown -t html -s -o manual.html
+git config --global user.name "Seu Nome"
+git config --global user.email "seu_email@email.com"
