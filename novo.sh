@@ -1,1 +1,1 @@
-pip install markdown
+pandoc manual.md -f markdown -t html -s -o manual.html
