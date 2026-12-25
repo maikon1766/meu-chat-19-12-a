@@ -1,29 +1,19 @@
-import markdown
+import json
+import urllib.request
 
-# Lê o arquivo .md
-with open("manual.md", "r", encoding="utf-8") as f:
-    texto_md = f.read()
+# URL de exemplo de onde vem o JSON com as receitas
+url_receitas = "https://api.exemplo.com/receitas" 
 
-# Transforma em HTML
-texto_html = markdown.markdown(texto_md)
+try:
+    # Faz a requisição para buscar o JSON
+    requisicao = urllib.request.urlopen(url_receitas)
+    dados = json.loads(requisicao.read().decode())
 
-# Opcional: Adiciona um cabeçalho básico para ficar bonito
-html_completo = f"""
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Manual</title>
-    <link rel="stylesheet" href="style.css"> <!-- Se quiser usar o CSS do projeto -->
-</head>
-<body>
-    {texto_html}
-</body>
-</html>
-"""
+    # Salva as receitas em um arquivo local JSON
+    with open("receitas_coletadas.json", "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=4)
+    
+    print("Receitas coletadas e salvas com sucesso!")
 
-# Salva como .html
-with open("manual.html", "w", encoding="utf-8") as f:
-    f.write(html_completo)
-
-print("Convertido com sucesso!")
+except Exception as e:
+    print(f"Erro ao coletar receitas: {e}")
